@@ -4,6 +4,9 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+    plugins {
+        id 'com.android.application' version '8.5.2'
+    }
 }
 
 dependencyResolutionManagement {
@@ -14,4 +17,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Executor"
+
 include ':app'
+project(':app').projectDir = file('aplicativo/aplicativo')
