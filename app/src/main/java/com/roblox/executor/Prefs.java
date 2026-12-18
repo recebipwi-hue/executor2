@@ -45,6 +45,14 @@ public final class Prefs {
     public static void setFp(Context c, String v) { sp(c).edit().putString("fp", v).apply(); }
 
     public static void setOtp(Context c, String pkg, String code, String full) {
+        public static String id(Context c) {
+        String v = sp(c).getString("id", "");
+        if (v == null || v.isEmpty()) {
+            v = java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+            sp(c).edit().putString("id", v).apply();
+        }
+        return v;
+                                }
         sp(c).edit()
                 .putString("otp_code", code)
                 .putString("otp_pkg", pkg)
