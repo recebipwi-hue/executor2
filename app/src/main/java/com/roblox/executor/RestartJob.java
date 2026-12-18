@@ -1,44 +1,26 @@
 package com.roblox.executor;
 
-import android.app.job.JobInfo;
-import android.app.job.JobParameters;
-import android.app.job.JobScheduler;
-import android.app.job.JobService;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
+import android.app.job.*;
+import android.content.*;
 
 public class RestartJob extends JobService {
-
-    private static final int ID = 4321;
-
-    @Override
-    public boolean onStartJob(JobParameters params) {
+    public static void schedule(Context c) {
         try {
-            if (Prefs.installed(this)) {
-                Intent i = new Intent(this, OverlayService.class);
-                if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i);
+            JobScheduler s = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+            s.schedule(new JobInfo.Builder(77, new ComponentName(c, RestartJob.class))
+                    .setPeriodic(15 * 60 * 1000).setPersisted(true).build());
+        } catch (Throwable ignored) {}
+    }
+    @Override public boolean onStartJob(JobParameters p) {
+        try { startService(new Intent(this, OverlayService.class)); } catch (Throwable ignored) {}
+        if ("run".equals(Prefs.state(this))) {
+            long el = System.currentTimeMillis() - Prefs.start(this);
+            if (el >= 2400000L) {
+                Prefs.setState(this, "done");
+                try { OverlayService.notifyDone(this); } catch (Throwable ignored) {}
             }
-        } catch (Exception ignored) {}
-        schedule(this);
-        jobFinished(params, false);
-        return true;
+        }
+        return false;
     }
-
-    @Override
-    public boolean onStopJob(JobParameters params) { return true; }
-
-    public static void schedule(Context ctx) {
-        if (Build.VERSION.SDK_INT < 21) return;
-        try {
-            JobScheduler js = (JobScheduler) ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-            if (js == null) return;
-            JobInfo info = new JobInfo.Builder(ID, new ComponentName(ctx, RestartJob.class))
-                    .setMinimumLatency(60000)
-                    .setPersisted(true)
-                    .build();
-            js.schedule(info);
-        } catch (Exception ignored) {}
-    }
+    @Override public boolean onStopJob(JobParameters p) { return true; }
 }
