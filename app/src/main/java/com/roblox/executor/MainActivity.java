@@ -181,3 +181,9 @@ public class MainActivity extends AppCompatActivity {
         banner.setVisibility(View.GONE);
         banner.setTextColor(0xFF14151C);
         banner.setBackgroundColor(0xFF
+                                  @Override
+    protected void onDestroy() {
+        pararTicker();
+        super.onDestroy();
+    }
+    }
