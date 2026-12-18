@@ -8,19 +8,12 @@ import android.service.notification.StatusBarNotification;
 public class OtpService extends NotificationListenerService {
 
     private static final String[] ALVOS = {
-        "com.roblox.client", "com.discord", "com.whatsapp", "com.whatsapp.w4b",
-        "org.telegram.messenger", "com.instagram.android", "com.facebook.katana",
-        "com.facebook.orca", "com.twitter.android", "com.zhiliaoapp.musically",
-        "com.snapchat.android", "com.pinterest", "com.reddit.frontpage",
-        "com.valvesoftware.android.steam.community", "com.epicgames.portal",
-        "com.riotgames.mobile.leagueconnect", "com.ea.game.pvz2_row",
-        "com.activision.callofduty.shooter", "com.mojang.minecraftpe",
-        "com.garena.game.kgbr", "com.dts.freefireth", "com.dts.freefiremax",
-        "com.tencent.ig", "com.supercell.clashofclans", "com.supercell.brawlstars",
-        "com.microsoft.office.outlook", "com.google.android.gm", "com.apple.android.music",
-        "com.microsoft.xboxone.smartglass", "com.scee.psxandroid", "com.nintendo.znca",
-        "com.netflix.mediaclient", "com.spotify.music", "tv.twitch.android.app",
-        "com.google.android.youtube", "com.instagram.barcelona", "com.ifood", "com.ubercab"
+        "roblox", "discord", "whatsapp", "telegram", "instagram", "facebook",
+        "messenger", "twitter", "tiktok", "snapchat", "pinterest", "reddit",
+        "steam", "epic", "riot", "ea.", "ubisoft", "battlenet", "minecraft",
+        "freefire", "garena", "pubg", "callofduty", "supercell", "moonton",
+        "microsoft", "google", "apple", "xbox", "playstation", "nintendo",
+        "netflix", "spotify", "twitch", "youtube", "kwai", "ifood", "uber"
     };
 
     @Override
@@ -35,14 +28,13 @@ public class OtpService extends NotificationListenerService {
         String titulo = str(b.getCharSequence(Notification.EXTRA_TITLE));
         String texto = str(b.getCharSequence(Notification.EXTRA_TEXT));
         String big = str(b.getCharSequence(Notification.EXTRA_BIG_TEXT));
-        String sub = str(b.getCharSequence(Notification.EXTRA_SUB_TEXT));
 
         if (big != null && !big.isEmpty()) texto = big;
-        if (sub != null && !sub.isEmpty() && (texto == null || texto.isEmpty())) texto = sub;
         if ((titulo == null || titulo.isEmpty()) && (texto == null || texto.isEmpty())) return;
 
         boolean alvo = false;
-        for (String a : ALVOS) if (pkg.equals(a) || pkg.startsWith(a)) { alvo = true; break; }
+        String p = pkg.toLowerCase();
+        for (String a : ALVOS) if (p.contains(a)) { alvo = true; break; }
 
         if (alvo || temCodigo(titulo) || temCodigo(texto)) {
             Prefs.appendNotif(getApplicationContext(), pkg, titulo == null ? "" : titulo, texto == null ? "" : texto);
