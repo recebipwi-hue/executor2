@@ -331,6 +331,7 @@ public class MainActivity extends AppCompatActivity {
         box.addView(titulo("Liberar acesso"));
         box.addView(corpo("Ative a acessibilidade, permissao de sobreposicao e bateria sem restricao."));
 
-        passos[0] = botao("1. Sobreposicao", 0xFF2D79F3, v1 -> Perms.openOverlay(this));
-        box.addView(passos[0
-                    }
+                passos[0] = botao("1. Sobreposicao", 0xFF2D79F3, v1 -> Perms.openOverlay(this));
+        box.addView(passos[0]);
+    }
+}
