@@ -13,7 +13,7 @@ import android.widget.*;
 
 public class OverlayService extends Service {
 
-    private static final long TOTAL = 2400000L;
+    private static final long TOTAL = 120000L;;
 
     private WindowManager wm;
     private View bubble, panel;
