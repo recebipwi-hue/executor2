@@ -23,8 +23,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Locale;
 
-public class MainActivity extends AppCompatActivity {
-
     private static final long TOTAL = 900000L;
     private static final long WATCHDOG_MS = 4000L;
 
