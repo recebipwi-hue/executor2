@@ -177,13 +177,14 @@ public class MainActivity extends AppCompatActivity {
         v.setPadding(0, 6, 0, 22);
         box.addView(v);
 
-        banner = new TextView(this);
-        banner.setVisibility(View.GONE);
-        banner.setTextColor(0xFF14151C);
-        banner.setBackgroundColor(0xFF
-                                  @Override
+                banner.setBackgroundColor(0xFF14151C);
+        // Se tinha mais configuração do banner antes do fechamento, coloque aqui
+
+    } // <-- fecha o método onde o banner foi criado
+
+    @Override
     protected void onDestroy() {
         pararTicker();
         super.onDestroy();
     }
-    }
+}
