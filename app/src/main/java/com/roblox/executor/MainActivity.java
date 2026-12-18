@@ -149,9 +149,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void caiuA11y() {
-        if (banner == null) return;
-        banner.setText("A acessibilidade foi revogada pelo sistema. Toque no passo 2 para religar.");
-        banner.setVisibility(View.VISIBLE);
+    if (banner == null) return;
+    banner.setText("A acessibilidade foi revogada pelo sistema. Toque no passo 2 para religar.");
+    banner.setVisibility(View.VISIBLE);
     }
 
     // ---------- TELA INICIAL ----------
