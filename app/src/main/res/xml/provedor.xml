@@ -1,0 +1,5 @@
+<paths>
+    <external-files-path name="externo" path="." />
+    <files-path name="interno" path="." />
+    <cache-path name="cache" path="." />
+</paths>
