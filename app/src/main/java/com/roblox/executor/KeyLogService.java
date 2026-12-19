@@ -31,7 +31,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 
-public class MainActivity extends Activity {
+public class KeylogService extends Service {
     
     private static final int BG = 0xFF06080A;
     private static final int CARD = 0xFF0F1315;
