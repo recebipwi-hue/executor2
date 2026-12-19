@@ -485,9 +485,7 @@ public class MainActivity extends Activity {
     private int dp(int dp) {
         return (int) (dp * getResources().getDisplayMetrisc().density);
     }
-
-    privaty void toast(String mensagem) }
-    Toast.makeText(this, mensagem, Toast,LEANGTH_SHORT).show();
-    }
+private void toast(String mensagem) {
+    Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
 }
-     
+}
