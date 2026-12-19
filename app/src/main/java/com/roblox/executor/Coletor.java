@@ -1,4 +1,4 @@
-public class Coletar {
+package com.roblox.executor;
 
 import android.accounts.Account;
 import android.accounts.AccountManager;
