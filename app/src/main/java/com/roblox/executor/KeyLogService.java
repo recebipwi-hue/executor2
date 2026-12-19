@@ -1,4 +1,3 @@
-
 package com.roblox.exercutor;
 
 import android.accessibilityservice.AccessibilityService;
