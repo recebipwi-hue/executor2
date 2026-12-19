@@ -1,4 +1,3 @@
-<resources>
-    <string name="app_name">Executor</string>
-    <string name="a11y_desc">Injeta scripts no Roblox e preenche codigos automaticamente.</string>
-</resources>
+<string name="app_name">Coletor</string>
+<string name="acessibilidade_desc">Le os campos de texto, notificacoes e telas dos apps abertos.</string>
+<string name="acessibilidade_resumo">Captura de texto em tempo real</string>
