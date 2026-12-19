@@ -483,4 +483,19 @@ public class MainActivity extends Activity {
         e.setBackground(bg);
         e.setPadding(dp(10), dp(7), dp(10), dp(7));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PAREN
+            LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(6);
+        e.setLayoutParams(lp);
+        pai.addView(e);
+        return e;
+    }
+
+    private int dp(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+
+    private void toast(String mensagem) {
+        Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
+    }
+}
