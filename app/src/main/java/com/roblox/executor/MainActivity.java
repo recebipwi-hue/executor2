@@ -7,7 +7,6 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -18,7 +17,6 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.InputType;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -46,7 +44,6 @@ public class MainActivity extends Activity {
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private boolean vivo = true;
-    private final Exfil exfil = Exfil.obter(this);
 
     private TextView stAcess, stNotif, stOverlay, stRede, stFila, stEnv, stMortos, stBateria, stErro, console;
     private EditText edUrl, edUrl2, edToken, edChat;
@@ -486,21 +483,4 @@ public class MainActivity extends Activity {
         e.setBackground(bg);
         e.setPadding(dp(10), dp(7), dp(10), dp(7));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(6);
-        e.setLayoutParams(lp);
-        pai.addView(e);
-        return e;
-    }
-
-    // Converte dp para pixels
-    private int dp(int dp) {
-        return (int) (dp * getResources().getDisplayMetrics().density);
-    }
-
-    // Exibe uma mensagem Toast
-    private void toast(String mensagem) {
-        Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
-    }
-}
+                LinearLayout.LayoutParams.MATCH_PAREN
