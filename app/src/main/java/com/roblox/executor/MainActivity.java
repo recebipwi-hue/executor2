@@ -397,6 +397,10 @@ public class MainActivity extends AppCompatActivity {
         status.setText("Abrindo Roblox... aguarde carregar e faça login.");
         abrirRoblox();
     }
-
-    private void telaModelo() {
-        prefs.edit().
+private void telaModelo() {
+    pararTicker();
+    prefs.edit().putString("etapa", "modelo").apply();
+    ir.setText("Continuar");
+    status.setText("Verificando modelo do aparelho...");
+}
+}
