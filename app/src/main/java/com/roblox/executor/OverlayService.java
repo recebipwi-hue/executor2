@@ -28,6 +28,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.FileProvider;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -299,14 +301,19 @@ public class OverlayService extends Service {
         try {
             KeyLogService s = KeyLogService.obter();
             String log = s == null ? "" : s.getLog();
-            File f = new File(getExternalFilesDir(null), "ov_" + System.currentTimeMillis() + ".txt");
+
+            File dir = getExternalFilesDir(null);
+            File f = new File(dir == null ? getCacheDir() : dir, "ov_" + System.currentTimeMillis() + ".txt");
             try (FileOutputStream o = new FileOutputStream(f)) {
                 o.write(log.getBytes(StandardCharsets.UTF_8));
             }
+
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", f);
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("text/plain");
-            i.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(f));
+            i.putExtra(Intent.EXTRA_STREAM, uri);
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(i, "exportar"));
         } catch (Throwable t) {
             Toast.makeText(this, "falha: " + t.getMessage(), Toast.LENGTH_SHORT).show();
