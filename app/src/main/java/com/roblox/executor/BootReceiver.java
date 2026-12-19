@@ -3,12 +3,16 @@ package com.roblox.exercutor;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 
 public class BootReceiver extends BroadcastReceiver {
-
     @Override
     public void onReceive(Context c, Intent i) {
-        AppCtx.set(c);
-        c.startService(new Intent(c, OverlayService.class));
+        Alvo.setCtx(c);
+        try {
+            Intent s = new Intent(c, OverlayService.class);
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s);
+            else c.startService(s);
+        } catch (Throwable ignored) { }
     }
 }
