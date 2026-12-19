@@ -484,4 +484,13 @@ public class MainActivity extends Activity {
         bg.setStroke(1, 0xFF1E282A);
         e.setBackground(bg);
         e.setPadding(dp(10), dp(7), dp(10), dp(7));
-        LinearLayout.LayoutParams lp = new LinearLayout.Layout
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        lp.topMargin = dp(6);
+        e.setLayoutParams(lp);
+        pai.addView(e, lp);
+        return e;
+    }
+}
