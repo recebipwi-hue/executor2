@@ -1,0 +1,4 @@
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="file" path="mortos.txt" />
+</full-backup-content>
