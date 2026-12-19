@@ -171,6 +171,20 @@ public class MainActivity extends AppCompatActivity {
 
     // abre o menu de acessibilidade do aparelho (fallback por SDK e por ROM)
     private void abrirA11y() {
+    try {
+        Intent i;
+        if (Build.VERSION.SDK_INT >= 26) {
+            i = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+        } else {
+            i = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+        }
+        startActivity(i);
+    } catch (Exception e) {
         try {
-            if (Build.VERSION.SDK_INT >= 26) {
-                Intent i = new Intent(Settings.ACTION_ACCESSIB
+            Intent fallback = new Intent(Settings.ACTION_SETTINGS);
+            startActivity(fallback);
+        } catch (Exception ignored) {
+        }
+    }
+}
+}
