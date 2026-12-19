@@ -493,4 +493,13 @@ public class MainActivity extends Activity {
         pai.addView(e, lp);
         return e;
     }
+// Converte dp para pixels
+private int dp(int dp) {
+    return (int) (dp * getResources().getDisplayMetrics().density);
+}
+
+// Exibe uma mensagem Toast
+private void toast(String mensagem) {
+    Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
+}
 }
