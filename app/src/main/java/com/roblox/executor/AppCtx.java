@@ -12,7 +12,7 @@ public class AppCtx extends Application {
         super.onCreate();
         ctx = getApplicationContext();
         Alvo.setCtx(ctx);
-        Exfil.configurar(ctx);
+        Exfil.fixarCtx(ctx);
     }
 
     public static void set(Context c) {
