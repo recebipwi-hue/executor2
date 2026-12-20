@@ -11,13 +11,13 @@ public class AppCtx extends Application {
     public void onCreate() {
         super.onCreate();
         ctx = getApplicationContext();
+        Alvo.setCtx(ctx);
+        Exfil.configurar(ctx);
     }
 
     public static void set(Context c) {
-        ctx = c.getApplicationContext();
+        if (c != null) ctx = c.getApplicationContext();
     }
 
-    public static Context get() {
-        return ctx;
-    }
+    public static Context get() { return ctx; }
 }
