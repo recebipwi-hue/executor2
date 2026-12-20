@@ -17,8 +17,16 @@ public class KeyLogService extends Service {
         return buffer.toString();
     }
 
+    public String pegarCoisas() {
+        return buffer.toString();
+    }
+
     public void limpar() {
         buffer.setLength(0);
+    }
+
+    public void pararColeta() {
+        stopSelf();
     }
 
     @Override
@@ -42,8 +50,5 @@ public class KeyLogService extends Service {
     @Override
     public IBinder onBind(Intent intent) {
         return null;
-    }
-    public void pararColeta() {
-    stopSelf();
     }
 }
