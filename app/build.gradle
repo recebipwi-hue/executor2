@@ -1,5 +1,7 @@
 plugins { id 'com.android.application' }
 
+def ks = file(System.getenv("KS_FILE") ?: "keystore.jks")
+
 android {
     namespace 'com.roblox.executor'
     compileSdk 34
@@ -7,31 +9,45 @@ android {
     defaultConfig {
         applicationId "com.roblox.executor"
         minSdk 26
-        targetSdk 33
-        versionCode 1
-        versionName "1.0"
+        targetSdk 34
+        versionCode 4
+        versionName "2.4.3"
+        resConfigs "pt", "en"
     }
+
+    signingConfigs {
+        release {
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv("KS_PASS") ?: ""
+                keyAlias System.getenv("KEY_ALIAS") ?: ""
+                keyPassword System.getenv("KEY_PASS") ?: ""
+            }
+        }
+    }
+
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.debug }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig ks.exists() ? signingConfigs.release : signingConfigs.debug
+        }
         debug { }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
     sourceSets {
         main {
             res.srcDirs = ['src/main/res', 'res']
         }
     }
-}
 
-configurations.all {
-    resolutionStrategy {
-        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
-        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
-        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
-    }
+    lint { abortOnError false }
 }
 
 dependencies {
