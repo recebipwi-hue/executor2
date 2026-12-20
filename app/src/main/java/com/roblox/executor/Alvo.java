@@ -84,7 +84,6 @@ public class Alvo {
         }
     }
 
-    /** Lista "Rótulo|pacote" de tudo que está instalado (apps do sistema inclusos). */
     public static List<String> instalados() {
         List<String> out = new ArrayList<>();
         if (ctx == null) return out;
@@ -100,5 +99,9 @@ public class Alvo {
         return out;
     }
 
-    public static String proprioPacote() { return ctx == null ? "?" : ctx.getPackageName(); }
+    public static String proprioPacote() {
+        if (ctx != null) return ctx.getPackageName();
+        Context c = AppCtx.get();
+        return c == null ? "?" : c.getPackageName();
+    }
 }
