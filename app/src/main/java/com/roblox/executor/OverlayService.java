@@ -10,6 +10,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ServiceInfo;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -18,6 +19,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.provider.Settings;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -63,11 +65,37 @@ public class OverlayService extends Service {
         Alvo.setCtx(this);
         prefs = getSharedPreferences("fluxo", Context.MODE_PRIVATE);
         canal();
-        if (Build.VERSION.SDK_INT >= 26) startForeground(1, notificacao());
-        else startForeground(1, new Notification());
+        subirForeground();
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+
+        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+            abrirPermissaoSobreposicao();
+            stopSelf();
+            return;
+        }
+
         try { montar(); } catch (Throwable ignored) { }
         h.postDelayed(atualizar, 800);
+    }
+
+    private void subirForeground() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            startForeground(1, notificacao(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            startForeground(1, notificacao());
+        } else {
+            startForeground(1, new Notification());
+        }
+    }
+
+    private void abrirPermissaoSobreposicao() {
+        try {
+            Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:" + getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            Toast.makeText(this, "libere a sobreposicao e volte", Toast.LENGTH_LONG).show();
+        } catch (Throwable ignored) { }
     }
 
     private void canal() {
