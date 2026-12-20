@@ -500,7 +500,6 @@ public class MainActivity extends Activity {
 
     private void exportar() {
         try {
-            try {
             KeyLogService s = KeyLogService.obter();
             String log = s == null ? "" : s.getLog();
             StringBuilder sb = new StringBuilder();
