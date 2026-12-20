@@ -1,5 +1,4 @@
 package com.roblox.executor;
-
 import android.content.Context;
 import android.webkit.JavascriptInterface;
 
