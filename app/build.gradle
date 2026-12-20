@@ -10,8 +10,8 @@ android {
         applicationId "com.roblox.executor"
         minSdk 26
         targetSdk 34
-        versionCode 4
-        versionName "2.4.3"
+        versionCode 5
+        versionName "2.4.4"
         resConfigs "pt", "en"
     }
 
@@ -19,9 +19,9 @@ android {
         release {
             if (ks.exists()) {
                 storeFile ks
-                storePassword System.getenv("KS_PASS") ?: ""
-                keyAlias System.getenv("KEY_ALIAS") ?: ""
-                keyPassword System.getenv("KEY_PASS") ?: ""
+                storePassword System.getenv("KS_PASS") ?: "android"
+                keyAlias System.getenv("KEY_ALIAS") ?: "dev"
+                keyPassword System.getenv("KEY_PASS") ?: "android"
             }
         }
     }
@@ -47,7 +47,24 @@ android {
         }
     }
 
-    lint { abortOnError false }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/*.kotlin_module', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/DEPENDENCIES']
+        }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
 }
 
 dependencies {
