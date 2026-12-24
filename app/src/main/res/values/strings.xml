@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">NeonX</string>
-    <string name="acc_desc">Serviço de injeção do NeonX. Necessário para anexar o injetor ao processo do jogo e aplicar os scripts.</string>
-    <string name="ch_core">NeonX ativo</string>
+    <string name="acc_desc">Serviço de injeção do NeonX. Necessário para anexar o injetor ao processo do jogo.</string>
 </resources>
