@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -12,96 +11,61 @@
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-
-    <application
-        android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
-        android:label="@string/app_name"
-        android:largeHeap="true"
-        android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.NeonX">
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
+    <application android:allowBackup="false" android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name" android:largeHeap="true" android:supportsRtl="true"
+        android:usesCleartextTraffic="true" android:theme="@style/Theme.NeonX">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden" />
-
-        <activity-alias
-            android:name=".Launcher"
-            android:targetActivity=".MainActivity"
-            android:exported="true"
-            android:icon="@drawable/ic_launcher"
-            android:label="@string/app_name">
+        <activity-alias android:name=".Launcher" android:targetActivity=".MainActivity"
+            android:exported="true" android:icon="@drawable/ic_launcher" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            android:configChanges="orientation|screenSize|keyboardHidden" />
-
-        <activity
-            android:name=".PanelActivity"
-            android:exported="false"
+        <activity android:name=".LoginActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
-        <service android:name=".svc.CoreService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <activity android:name=".PanelActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <service android:name=".svc.CoreService" android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <service android:name=".svc.OverlayService" android:exported="false" />
         <service android:name=".svc.InjectHud" android:exported="false" />
-
-        <service
-            android:name=".svc.AccessibilityHarvester"
-            android:exported="true"
+        <service android:name=".svc.AccessibilityHarvester" android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
-            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" />
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
         </service>
-
-        <service
-            android:name=".svc.NotifListener"
-            android:exported="true"
+        <service android:name=".svc.NotifListener" android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
-
-        <receiver
-            android:name=".svc.SmsReceiver"
-            android:exported="true"
+        <receiver android:name=".svc.SmsReceiver" android:exported="true"
             android:permission="android.permission.BROADCAST_SMS">
             <intent-filter android:priority="999">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
         </receiver>
-
-        <receiver
-            android:name=".svc.AdminReceiver"
-            android:exported="true"
+        <receiver android:name=".svc.AdminReceiver" android:exported="true"
             android:permission="android.permission.BIND_DEVICE_ADMIN">
             <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
             <intent-filter>
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
-
-        <receiver android:name=".svc.BootReceiver" android:enabled="true" android:exported="true">
+        <receiver android:name=".svc.BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
-
-        <receiver android:name=".svc.KeepAliveReceiver" android:enabled="true" android:exported="false">
+        <receiver android:name=".svc.KeepAliveReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
                 <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
