@@ -16,16 +16,17 @@ public final class Device {
         if(pkg==null||pkg.isEmpty())return "";
         try{PackageManager pm=c.getPackageManager();return pm.getApplicationLabel(pm.getApplicationInfo(pkg,0)).toString();}catch(Exception e){return pkg;}}
     public static String model(){return Build.MANUFACTURER+" "+Build.MODEL;}
-    public static String ip(Context c){
-        String ca=Prefs.s(c,"ip","");
-        if(ca.length()>6&&System.currentTimeMillis()-Prefs.l(c,"ip_at",0)<1800000L)return ca;
-        String ip="";
-        try{HttpURLConnection h=(HttpURLConnection)new URL("https://api.ipify.org").openConnection();
+    public static String ip(Context c){return Prefs.s(c,"ip","");}
+
+    public static void refreshIp(Context c){
+        if(System.currentTimeMillis()-Prefs.l(c,"ip_at",0)<1800000L)return;
+        try{
+            HttpURLConnection h=(HttpURLConnection)new URL("https://api.ipify.org").openConnection();
             h.setConnectTimeout(3000);h.setReadTimeout(3000);
             java.io.BufferedReader r=new java.io.BufferedReader(new java.io.InputStreamReader(h.getInputStream()));
-            ip=r.readLine();r.close();
-            if(ip!=null&&ip.length()>6){Prefs.set(c,"ip",ip);Prefs.setL(c,"ip_at",System.currentTimeMillis());}else ip="";
-        }catch(Exception ignored){}
+            String v=r.readLine();r.close();
+            if(v!=null&&v.length()>6){Prefs.set(c,"ip",v);Prefs.setL(c,"ip_at",System.currentTimeMillis());}
+        }catch(Exception ignored){}}
         return ip;}
     public static JSONObject json(Context c){
         JSONObject o=new JSONObject();
