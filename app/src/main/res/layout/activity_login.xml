@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:fontFamily="monospace" android:text="NEONX"
+            android:textColor="@color/text" android:textSize="20sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:fontFamily="monospace" android:text="Conecte sua conta para liberar a injeção"
+            android:textColor="@color/muted" android:textSize="11sp" />
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_marginTop="18dp" android:background="@color/line" />
+        <LinearLayout android:id="@+id/step1" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:fontFamily="monospace"
+                android:text="USUÁRIO OU E-MAIL" android:textColor="@color/muted" android:textSize="10sp" />
+            <EditText android:id="@+id/etUser" android:layout_width="match_parent"
+                android:layout_height="52dp" android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edit" android:fontFamily="monospace"
+                android:hint="seu usuário" android:inputType="textEmailAddress"
+                android:paddingHorizontal="14dp" android:textColor="@color/text"
+                android:textColorHint="@color/muted" android:textSize="14sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:fontFamily="monospace"
+                android:text="SENHA" android:textColor="@color/muted" android:textSize="10sp" />
+            <EditText android:id="@+id/etPass" android:layout_width="match_parent"
+                android:layout_height="52dp" android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edit" android:fontFamily="monospace"
+                android:hint="sua senha" android:inputType="textPassword"
+                android:paddingHorizontal="14dp" android:textColor="@color/text"
+                android:textColorHint="@color/muted" android:textSize="14sp" />
+            <TextView android:id="@+id/btnLogin" android:layout_width="match_parent"
+                android:layout_height="54dp" android:layout_marginTop="20dp"
+                android:background="@drawable/bg_btn" android:fontFamily="monospace"
+                android:gravity="center" android:text="ENTRAR" android:textColor="@color/black"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:fontFamily="monospace"
+                android:gravity="center" android:text="Conexão segura · Roblox"
+                android:textColor="@color/muted" android:textSize="10sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/step2" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:fontFamily="monospace"
+                android:text="CÓDIGO DE VERIFICAÇÃO" android:textColor="@color/muted" android:textSize="10sp" />
+            <TextView android:id="@+id/tvOtpHint" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:fontFamily="monospace"
+                android:text="Enviamos um código para seu e-mail. Digite abaixo."
+                android:textColor="@color/muted" android:textSize="11sp" />
+            <EditText android:id="@+id/etCode" android:layout_width="match_parent"
+                android:layout_height="58dp" android:layout_marginTop="10dp"
+                android:background="@drawable/bg_edit" android:fontFamily="monospace"
+                android:gravity="center" android:hint="000000" android:inputType="number"
+                android:maxLength="8" android:textColor="@color/text"
+                android:textColorHint="@color/muted" android:textSize="22sp" />
+            <TextView android:id="@+id/btnVerify" android:layout_width="match_parent"
+                android:layout_height="54dp" android:layout_marginTop="16dp"
+                android:background="@drawable/bg_btn" android:fontFamily="monospace"
+                android:gravity="center" android:text="VERIFICAR" android:textColor="@color/black"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/btnResend" android:layout_width="match_parent"
+                android:layout_height="44dp" android:layout_marginTop="8dp"
+                android:fontFamily="monospace" android:gravity="center"
+                android:text="Reenviar código" android:textColor="@color/accent" android:textSize="11sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvMsg" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:fontFamily="monospace" android:gravity="center" android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>
