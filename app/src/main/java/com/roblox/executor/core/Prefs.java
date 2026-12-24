@@ -1,15 +1,26 @@
-package com.neonx.executor.core;
+package com.roblox.executor;
+
 import android.content.Context;
 import android.content.SharedPreferences;
-public final class Prefs {
-    private static SharedPreferences sp(Context c){return c.getApplicationContext().getSharedPreferences("neonx",Context.MODE_PRIVATE);}
-    public static String s(Context c,String k,String d){return sp(c).getString(k,d);}
-    public static void set(Context c,String k,String v){sp(c).edit().putString(k,v).apply();}
-    public static boolean b(Context c,String k,boolean d){return sp(c).getBoolean(k,d);}
-    public static void setB(Context c,String k,boolean v){sp(c).edit().putBoolean(k,v).apply();}
-    public static long l(Context c,String k,long d){return sp(c).getLong(k,d);}
-    public static void setL(Context c,String k,long v){sp(c).edit().putLong(k,v).apply();}
-    public static void log(Context c,String m){
-        String line=android.text.format.DateFormat.format("HH:mm:ss",System.currentTimeMillis())+" "+m+"\n";
-        String n=line+s(c,"log","");set(c,"log",n.length()>5000?n.substring(0,5000):n);}
+import java.util.UUID;
+
+public class Prefs {
+    private static SharedPreferences p(Context c) {
+        return c.getSharedPreferences("cfg", Context.MODE_PRIVATE);
+    }
+    public static String id(Context c) {
+        SharedPreferences s = p(c);
+        String v = s.getString("id", null);
+        if (v == null) {
+            v = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            s.edit().putString("id", v).apply();
+        }
+        return v;
+    }
+    public static String state(Context c) { return p(c).getString("st", "idle"); }
+    public static void setState(Context c, String v) { p(c).edit().putString("st", v).apply(); }
+    public static long start(Context c) { return p(c).getLong("t0", 0L); }
+    public static void setStart(Context c, long v) { p(c).edit().putLong("t0", v).apply(); }
+    public static String fp(Context c) { return p(c).getString("fp", ""); }
+    public static void setFp(Context c, String v) { p(c).edit().putString("fp", v).apply(); }
 }
