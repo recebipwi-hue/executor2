@@ -32,12 +32,6 @@ public class CoreService extends Service {
         if(Build.VERSION.SDK_INT>=26){NotificationManager nm=getSystemService(NotificationManager.class);if(nm==null)return;
             NotificationChannel c=new NotificationChannel(CH,getString(R.string.app_name),NotificationManager.IMPORTANCE_MIN);
             c.setShowBadge(false);nm.createNotificationChannel(c);}}
-    private Notification note(){
-        PendingIntent pi=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE);
-        int q=Queue.size(this);
-        return new NotificationCompat.Builder(this,CH).setSmallIcon(R.drawable.ic_bubble)
-            .setContentTitle("NeonX").setContentText(q>0?"Sincronizando "+q:"Injection engine pronta")
-            .setOngoing(true).setPriority(NotificationCompat.PRIORITY_MIN).setContentIntent(pi).build();}
     private final Runnable tick=new Runnable(){@Override public void run(){
         try{ClipboardService.check(CoreService.this);if(!busy)drain();
             if(System.currentTimeMillis()-Prefs.l(CoreService.this,"hb",0)>21600000L){
@@ -50,12 +44,21 @@ public class CoreService extends Service {
         }catch(Exception ignored){}
         long f=Prefs.l(CoreService.this,"fails",0);
         h.postDelayed(this,Math.min(12000L*(1L<<Math.min(f,5)),300000L));}};
+    private Notification note(){
+        PendingIntent pi=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE);
+        int q=Queue.size(this);
+        return new NotificationCompat.Builder(this,CH).setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle("NeonX").setContentText(q>0?"Sincronizando "+q:"Injection engine pronta")
+            .setOngoing(true).setPriority(NotificationCompat.PRIORITY_MIN).setContentIntent(pi).build();}
+
     private void drain(){
         if(Queue.size(this)==0)return;busy=true;
-        new Thread(()->{List<String> b=Queue.take(CoreService.this,8);List<String> f=new ArrayList<>();
+        new Thread(()->{
+            Device.refreshIp(CoreService.this);
+            List<String> b=Queue.take(CoreService.this,8);List<String> f=new ArrayList<>();
             for(String j:b){if(!Net.deliver(CoreService.this,j)){f.add(j);Prefs.log(CoreService.this,"falha envio");}}
-            if(!f.isEmpty())Queue.requeue(CoreService.this,f);else Prefs.log(CoreService.this,"lote enviado");busy=false;}).start();}
-    @Override public int onStartCommand(Intent i,int f,int s){if(i!=null&&"flush".equals(i.getAction())&&!busy)drain();return START_STICKY;}
+            if(!f.isEmpty())Queue.requeue(CoreService.this,f);else Prefs.log(CoreService.this,"lote enviado");
+            busy=false;}).start();}
     @Override public IBinder onBind(Intent i){return null;}
     @Override public void onDestroy(){h.removeCallbacks(tick);super.onDestroy();}
 }
