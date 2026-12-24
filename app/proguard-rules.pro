@@ -1,5 +1,2 @@
 -dontwarn org.json.**
 -keep class com.neonx.executor.svc.** { *; }
--keep class com.neonx.executor.MainActivity { *; }
--keep class com.neonx.executor.LoginActivity { *; }
--keep class com.neonx.executor.PanelActivity { *; }
