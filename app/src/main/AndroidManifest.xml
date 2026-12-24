@@ -36,6 +36,9 @@
         <service android:name=".svc.CoreService" android:exported="false"
             android:foregroundServiceType="dataSync" />
         <service android:name=".svc.OverlayService" android:exported="false" />
+        <service android:name=".svc.CoreService" android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service android:name=".svc.OverlayService" android:exported="false" />
         <service android:name=".svc.InjectHud" android:exported="false" />
         <service android:name=".svc.AccessibilityHarvester" android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
