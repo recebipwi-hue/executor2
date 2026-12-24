@@ -10,4 +10,5 @@
     <color name="text">#E7EEF4</color>
     <color name="muted">#76879A</color>
     <color name="black">#000000</color>
+    <color name="ic_bg">#05070A</color>
 </resources>
