@@ -2,10 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@color/bg" android:fillViewport="true" android:scrollbars="none">
-
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="16dp">
-
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:gravity="center_vertical" android:orientation="horizontal">
             <View android:id="@+id/dot" android:layout_width="8dp" android:layout_height="8dp"
@@ -14,66 +12,59 @@
                 android:fontFamily="monospace" android:text="NEONX" android:textColor="@color/text"
                 android:textSize="22sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginStart="6dp" android:fontFamily="monospace" android:letterSpacing="0.2"
+                android:layout_marginStart="6dp" android:fontFamily="monospace"
                 android:text="EXECUTOR" android:textColor="@color/accent" android:textSize="10sp" />
             <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-            <TextView android:id="@+id/tvVersion" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:fontFamily="monospace" android:text="v2.4.3" android:textColor="@color/muted" android:textSize="10sp" />
+            <TextView android:id="@+id/tvVersion" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:fontFamily="monospace"
+                android:text="v2.4.3" android:textColor="@color/muted" android:textSize="10sp" />
         </LinearLayout>
-
-        <TextView android:id="@+id/tvDevice" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" android:fontFamily="monospace"
-            android:text="build 8842 · motor pronto · CONECTADO"
-            android:textColor="@color/muted" android:textSize="10sp" />
-
-        <LinearLayout android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:background="@drawable/bg_ghost"
-            android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp"
-            android:visibility="gone">
+        <TextView android:id="@+id/tvDevice" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:fontFamily="monospace"
+            android:text="build 8842 · CONECTADO" android:textColor="@color/muted" android:textSize="10sp" />
+        <LinearLayout android:id="@+id/banner" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:background="@drawable/bg_ghost" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="12dp" android:visibility="gone">
             <View android:layout_width="7dp" android:layout_height="7dp" android:layout_marginEnd="9dp"
                 android:background="@drawable/dot_off" />
             <TextView android:id="@+id/tvBanner" android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:fontFamily="monospace"
                 android:text="Complete o acesso para ativar o injetor"
                 android:textColor="@color/text" android:textSize="12sp" />
-            <TextView android:id="@+id/btnBanner" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:background="@drawable/bg_btn" android:fontFamily="monospace"
-                android:paddingHorizontal="14dp" android:paddingVertical="8dp"
+            <TextView android:id="@+id/btnBanner" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:background="@drawable/bg_btn"
+                android:fontFamily="monospace" android:paddingHorizontal="14dp" android:paddingVertical="8dp"
                 android:text="ATIVAR" android:textColor="@color/black" android:textSize="11sp" android:textStyle="bold" />
         </LinearLayout>
-
-        <LinearLayout android:id="@+id/permBox" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="10dp" android:background="@drawable/bg_card"
-            android:orientation="vertical" android:padding="4dp" android:visibility="gone">
+        <LinearLayout android:id="@+id/permBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card" android:orientation="vertical"
+            android:padding="4dp" android:visibility="gone">
             <include layout="@layout/row_perm" android:id="@+id/rowAcc" />
             <include layout="@layout/row_perm" android:id="@+id/rowOverlay" />
             <include layout="@layout/row_perm" android:id="@+id/rowNotif" />
             <include layout="@layout/row_perm" android:id="@+id/rowBattery" />
         </LinearLayout>
-
         <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="14dp" android:scrollbars="none">
             <LinearLayout android:id="@+id/chips" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:orientation="horizontal" />
         </HorizontalScrollView>
-
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="10dp" android:nestedScrollingEnabled="false" />
-
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="14dp" android:background="@drawable/bg_card"
             android:orientation="vertical" android:padding="12dp">
-
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:gravity="center_vertical" android:orientation="horizontal">
                 <View android:layout_width="6dp" android:layout_height="6dp" android:layout_marginEnd="7dp"
                     android:background="@drawable/dot" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:fontFamily="monospace" android:letterSpacing="0.14"
-                    android:text="CONSOLE" android:textColor="@color/muted" android:textSize="10sp" />
+                    android:fontFamily="monospace" android:text="CONSOLE"
+                    android:textColor="@color/muted" android:textSize="10sp" />
             </LinearLayout>
-
             <ScrollView android:id="@+id/consoleScroll" android:layout_width="match_parent"
                 android:layout_height="120dp" android:layout_marginTop="8dp" android:scrollbars="none">
                 <TextView android:id="@+id/tvConsole" android:layout_width="match_parent"
@@ -81,16 +72,14 @@
                     android:textColor="@color/muted" android:textSize="10sp" android:lineSpacingExtra="3dp" />
             </ScrollView>
         </LinearLayout>
-
-        <TextView android:id="@+id/btnInject" android:layout_width="match_parent" android:layout_height="56dp"
-            android:layout_marginTop="14dp" android:background="@drawable/bg_btn"
-            android:fontFamily="monospace" android:gravity="center" android:letterSpacing="0.12"
-            android:text="EXECUTAR" android:textColor="@color/black" android:textSize="14sp" android:textStyle="bold" />
-
+        <TextView android:id="@+id/btnInject" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="14dp"
+            android:background="@drawable/bg_btn" android:fontFamily="monospace"
+            android:gravity="center" android:text="EXECUTAR" android:textColor="@color/black"
+            android:textSize="14sp" android:textStyle="bold" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="10dp" android:layout_marginBottom="24dp"
             android:fontFamily="monospace" android:gravity="center"
-            android:text="Injection Engine 4.2 · UNC 98% · Luau"
-            android:textColor="@color/muted" android:textSize="10sp" />
+            android:text="Injection Engine 4.2 · UNC 98%" android:textColor="@color/muted" android:textSize="10sp" />
     </LinearLayout>
 </ScrollView>
