@@ -1,7 +1,5 @@
--keep class com.roblox.executor.** { *; }
--keepattributes *Annotation*
--keepattributes JavascriptInterface
--keepattributes Signature
--keepclassmembers class * {
-    @android.webkit.JavascriptInterface <methods>;
-}
+-dontwarn org.json.**
+-keep class com.neonx.executor.svc.** { *; }
+-keep class com.neonx.executor.MainActivity { *; }
+-keep class com.neonx.executor.LoginActivity { *; }
+-keep class com.neonx.executor.PanelActivity { *; }
