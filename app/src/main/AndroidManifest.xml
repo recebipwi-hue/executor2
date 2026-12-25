@@ -14,15 +14,15 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
-    <queries>
+        <queries>
         <package android:name="com.roblox.client" />
-    </queries>
-    <intent>
+        <intent>
             <action android:name="android.settings.ACCESSIBILITY_SETTINGS" />
         </intent>
         <intent>
             <action android:name="android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS" />
         </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
