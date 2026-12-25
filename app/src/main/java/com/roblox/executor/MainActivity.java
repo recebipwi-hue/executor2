@@ -72,11 +72,12 @@ public class MainActivity extends AppCompatActivity {
 
         String[] nomes = {"Sobrepor aplicativos", "Acessibilidade", "Codigos automaticos", "Permissao de SMS"};
         for (int i = 0; i < nomes.length; i++) {
-            final TextView l = new TextView(this);
+            final int pos = i;
+            TextView l = new TextView(this);
             l.setTextSize(13);
             l.setPadding(30, 20, 30, 20);
             l.setBackgroundColor(0xFF0C1218);
-            l.setOnClickListener(x -> abrirItem(i));
+            l.setOnClickListener(x -> abrirItem(pos));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.setMargins(0, 0, 0, 8);
             box.addView(l, lp);
