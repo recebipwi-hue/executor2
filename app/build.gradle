@@ -1,33 +1,31 @@
 plugins { id 'com.android.application' }
+
 android {
-    namespace 'com.neonx.executor'
+    namespace 'com.roblox.executor'
     compileSdk 34
+
     defaultConfig {
-        applicationId "com.neonx.executor"
-        minSdk 24
-        targetSdk 34
-        versionCode 8842
-        versionName "2.4.3"
-        multiDexEnabled true
+        applicationId "com.roblox.executor"
+        minSdk 26
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
     }
     buildTypes {
-        release {
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug
-        }
-        debug { minifyEnabled false }
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+        debug { }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    buildFeatures { buildConfig true }
+    sourceSets {
+        main {
+            res.srcDirs = ['src/main/res', 'res']
+        }
+    }
 }
+
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
-    implementation 'androidx.core:core:1.12.0'
-    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
 }
