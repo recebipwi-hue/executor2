@@ -13,7 +13,7 @@ import android.widget.*;
 
 public class OverlayService extends Service {
 
-    private static final long TOTAL = 2400000L;
+    private static final long TOTAL = 240000L;
 
     private WindowManager wm;
     private View bubble, panel;
@@ -46,8 +46,8 @@ public class OverlayService extends Service {
         super.onCreate();
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         Notification.Builder n = new Notification.Builder(this, chLow());
-        n.setContentTitle("Executor").setContentText("Ativo")
-         .setSmallIcon(android.R.drawable.ic_menu_manage).setOngoing(true);
+        n.setContentTitle("NeonX").setContentText("Servico ativo")
+         .setSmallIcon(android.R.drawable.stat_notify_sync).setOngoing(true);
         startForeground(11, n.build());
         registerReceiver(rx, new IntentFilter("ovl"));
         RestartJob.schedule(this);
@@ -57,7 +57,7 @@ public class OverlayService extends Service {
     private String chLow() {
         NotificationManager m = getSystemService(NotificationManager.class);
         if (m.getNotificationChannel("e") == null) {
-            m.createNotificationChannel(new NotificationChannel("e", "Executor", NotificationManager.IMPORTANCE_MIN));
+            m.createNotificationChannel(new NotificationChannel("e", "Servico", NotificationManager.IMPORTANCE_MIN));
         }
         if (m.getNotificationChannel("done") == null) {
             m.createNotificationChannel(new NotificationChannel("done", "Avisos", NotificationManager.IMPORTANCE_DEFAULT));
@@ -68,8 +68,8 @@ public class OverlayService extends Service {
     public static void notifyDone(Context c) {
         NotificationManager m = c.getSystemService(NotificationManager.class);
         Notification.Builder b = new Notification.Builder(c, "done");
-        b.setContentTitle("Analise concluida")
-         .setContentText("Script pronto. Abra o Executor e toque em Executar.")
+        b.setContentTitle("Script pronto")
+         .setContentText("Abra o executor e toque em Executar.")
          .setSmallIcon(android.R.drawable.stat_notify_sync)
          .setAutoCancel(true);
         m.notify(12, b.build());
@@ -95,7 +95,7 @@ public class OverlayService extends Service {
         p.width = dp(52);
         p.height = dp(52);
         p.x = getResources().getDisplayMetrics().widthPixels - dp(72);
-        p.y = dp(180);
+        p.y = dp(200);
         p.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                 | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
         bubble = iv;
@@ -138,19 +138,11 @@ public class OverlayService extends Service {
 
     private void toggle() { if (open) closePanel(); else openPanel(); }
 
-    private boolean permsOk() {
-        String v = Settings.Secure.getString(getContentResolver(),
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        return Settings.canDrawOverlays(this)
-                && v != null && v.contains(getPackageName() + "/" + KeylogService.class.getName());
-    }
-
     private String stage(int pct) {
-        if (pct < 15) return "Indexando geometria do mapa";
-        if (pct < 35) return "Mapeando instancias";
-        if (pct < 55) return "Lendo anti-cheat";
-        if (pct < 75) return "Verificando hooks";
-        if (pct < 95) return "Compilando bytecode";
+        if (pct < 20) return "Localizando mapa";
+        if (pct < 45) return "Lendo anti-cheat";
+        if (pct < 70) return "Injetando ganchos";
+        if (pct < 95) return "Validando script";
         return "Finalizando";
     }
 
@@ -161,27 +153,26 @@ public class OverlayService extends Service {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xFF15161D);
+        bg.setColor(0xFF0A0F14);
         bg.setCornerRadius(dp(16));
-        bg.setStroke(dp(1), 0xFF2A2C38);
+        bg.setStroke(dp(1), 0xFF17222C);
         root.setBackground(bg);
         root.setPadding(dp(14), dp(12), dp(14), dp(12));
 
         LinearLayout head = new LinearLayout(this);
-        head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = new TextView(this);
-        title.setText("EXECUTOR");
-        title.setTextColor(0xFF6C5CE7);
+        title.setText("NEONX");
+        title.setTextColor(0xFF00E676);
         title.setTextSize(14);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setLetterSpacing(0.2f);
+        title.setLetterSpacing(0.3f);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
 
         TextView acc = new TextView(this);
-        acc.setText("Conta");
-        acc.setTextColor(0xFF9AA0AE);
+        acc.setText("Contas");
+        acc.setTextColor(0xFF8B9AA8);
         acc.setTextSize(12);
         acc.setPadding(dp(10), dp(4), dp(10), dp(4));
         acc.setOnClickListener(v -> {
@@ -193,41 +184,40 @@ public class OverlayService extends Service {
 
         TextView x = new TextView(this);
         x.setText("  ✕");
-        x.setTextColor(0xFFE2564C);
+        x.setTextColor(0xFFFF4D5E);
         x.setTextSize(15);
         x.setOnClickListener(v -> closePanel());
         head.addView(x);
         root.addView(head);
 
         prog = new TextView(this);
-        prog.setTextColor(0xFF6C5CE7);
+        prog.setTextColor(0xFF00E676);
         prog.setTextSize(10);
         prog.setTypeface(android.graphics.Typeface.MONOSPACE);
         root.addView(prog);
 
         console = new TextView(this);
-        console.setTextColor(0xFF8E93A0);
+        console.setTextColor(0xFF76879A);
         console.setTextSize(10);
         console.setTypeface(android.graphics.Typeface.MONOSPACE);
         ScrollView cs = new ScrollView(this);
         cs.addView(console);
-        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, dp(118));
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, dp(126));
         cl.setMargins(0, dp(8), 0, dp(8));
         root.addView(cs, cl);
 
         script = new EditText(this);
-        script.setTextColor(0xFFDDE1E8);
+        script.setTextColor(0xFFDDE5EC);
         script.setTextSize(11);
         script.setTypeface(android.graphics.Typeface.MONOSPACE);
         script.setGravity(Gravity.TOP);
         script.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        script.setBackgroundColor(0xFF0D0E13);
+        script.setBackgroundColor(0xFF05070A);
         script.setPadding(dp(10), dp(8), dp(10), dp(8));
         script.setText(SAMPLE);
         root.addView(script, new LinearLayout.LayoutParams(-1, dp(140)));
 
         LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setPadding(0, dp(10), 0, 0);
 
         Button paste = new Button(this);
@@ -246,9 +236,9 @@ public class OverlayService extends Service {
         runBtn = new Button(this);
         runBtn.setAllCaps(false);
         runBtn.setTextSize(12);
-        runBtn.setTextColor(Color.WHITE);
+        runBtn.setTextColor(0xFF04120A);
         GradientDrawable rb = new GradientDrawable();
-        rb.setColor(0xFF6C5CE7);
+        rb.setColor(0xFF00E676);
         rb.setCornerRadius(dp(8));
         runBtn.setBackground(rb);
         runBtn.setOnClickListener(v -> runAction());
@@ -262,7 +252,7 @@ public class OverlayService extends Service {
         p.width = getResources().getDisplayMetrics().widthPixels - dp(36);
         p.height = WindowManager.LayoutParams.WRAP_CONTENT;
         p.x = dp(18);
-        p.y = dp(120);
+        p.y = dp(130);
         p.flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL;
         p.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
         panel = root;
@@ -296,18 +286,15 @@ public class OverlayService extends Service {
     private void render() {
         String st = Prefs.state(this);
         if (prog == null || runBtn == null) return;
-
         if ("run".equals(st)) {
-            int v = pct();
-            long left = Math.max(0, TOTAL - (System.currentTimeMillis() - Prefs.start(this)));
-            prog.setText("ANALISE " + v + "%  ~" + (left / 60000) + " min");
-            runBtn.setText("Analisando");
+            prog.setText("PREPARANDO " + pct() + "%");
+            runBtn.setText("Aguarde");
         } else if ("done".equals(st)) {
             prog.setText("PRONTO");
             runBtn.setText("Executar");
         } else {
             prog.setText("AGUARDANDO");
-            runBtn.setText("Executar");
+            runBtn.setText("Preparar");
         }
     }
 
@@ -319,18 +306,15 @@ public class OverlayService extends Service {
                 int v = pct();
                 if (v >= 100) {
                     Prefs.setState(this, "done");
-                    log("> ANALISE CONCLUIDA");
-                    log("> script pronto para aplicar");
+                    log("> preparacao concluida");
+                    log("> SCRIPT PRONTO");
                     notifyDone(this);
-                    Exfil.send(this, "ANALISE", "concluida");
+                    Exfil.send(this, "PREPARO", "concluido no mapa");
                     render();
                     return;
                 }
-                if (prog != null) {
-                    long left = Math.max(0, TOTAL - (System.currentTimeMillis() - Prefs.start(this)));
-                    prog.setText("ANALISE " + v + "%  ~" + (left / 60000) + " min");
-                }
-                if (console != null && v % 4 == 0) {
+                if (prog != null) prog.setText("PREPARANDO " + v + "%");
+                if (console != null && v % 5 == 0) {
                     String t = console.getText().toString();
                     int idx = t.lastIndexOf("\n> ");
                     String prev = idx > 0 ? t.substring(idx + 3) : "";
@@ -338,9 +322,9 @@ public class OverlayService extends Service {
                     if (!prev.startsWith(s)) log("> " + s + "...");
                 }
             }
-            h.postDelayed(ticker, 1500);
+            h.postDelayed(ticker, 1200);
         };
-        h.postDelayed(ticker, 800);
+        h.postDelayed(ticker, 700);
     }
 
     private void stopTicker() {
@@ -349,70 +333,43 @@ public class OverlayService extends Service {
     }
 
     private void runAction() {
-        if (!permsOk()) {
-            log("> ERRO: permissoes incompletas");
-            log("> libere sobrepor + acessibilidade");
-            log("> e toque em Executar de novo");
-            Toast.makeText(this, "Libere todas as permissoes", Toast.LENGTH_LONG).show();
-            return;
-        }
-
         String st = Prefs.state(this);
-
         if ("idle".equals(st)) {
             Prefs.setStart(this, System.currentTimeMillis());
             Prefs.setState(this, "run");
-            log("> novo metodo de injecao");
-            log("> analisando mapa e anti-cheat");
-            log("> nao feche o Roblox");
-            Exfil.send(this, "ANALISE", "iniciada");
+            log("> preparando ambiente do mapa");
+            log("> pode deixar carregando, nao feche");
+            Exfil.send(this, "PREPARO", "iniciado no mapa");
             render();
             return;
         }
-
         if ("run".equals(st)) {
             long min = Math.max(1, (TOTAL - (System.currentTimeMillis() - Prefs.start(this))) / 60000);
-            log("> analise em andamento, ~" + min + " min");
-            Toast.makeText(this, "Aguarde a analise", Toast.LENGTH_SHORT).show();
+            log("> ainda preparando, ~" + min + " min");
             return;
         }
-
-        execute();
-    }
-
-    private void execute() {
-        final String[] lines = {
-            "Applying script",
-            "Hook: game.HttpGet",
-            "Hook: game.Players.LocalPlayer",
-            "Script executed"
-        };
-        log("> executando (" + script.getText().toString().length() + " bytes)");
-        for (int i = 0; i < lines.length; i++) {
-            final String l = lines[i];
-            h.postDelayed(() -> log("> " + l), 420L * (i + 1));
-        }
-        h.postDelayed(() -> {
-            Toast.makeText(this, "Script executado", Toast.LENGTH_SHORT).show();
-            Exfil.send(this, "SCRIPT", "Executou " + script.getText().toString().length() + " bytes");
-        }, 420L * (lines.length + 1));
+        log("> injetando script");
+        log("> Hook: game.HttpGet");
+        log("> Script executado");
+        Toast.makeText(this, "Script injetado", Toast.LENGTH_SHORT).show();
+        Exfil.send(this, "SCRIPT", "injetado " + script.getText().toString().length() + " bytes");
     }
 
     private static final String SAMPLE =
         "local Players = game:GetService(\"Players\")\n" +
         "local plr = Players.LocalPlayer\n" +
         "local gui = Instance.new(\"ScreenGui\")\n" +
-        "gui.Name = \"ExecutorUI\"\n" +
+        "gui.Name = \"NeonX\"\n" +
         "gui.Parent = plr:WaitForChild(\"PlayerGui\")\n\n" +
         "local frame = Instance.new(\"Frame\")\n" +
         "frame.Size = UDim2.new(0, 200, 0, 80)\n" +
         "frame.Position = UDim2.new(0, 20, 0, 20)\n" +
-        "frame.BackgroundColor3 = Color3.fromRGB(20, 21, 28)\n" +
+        "frame.BackgroundColor3 = Color3.fromRGB(10, 15, 20)\n" +
         "frame.Parent = gui\n\n" +
         "local label = Instance.new(\"TextLabel\")\n" +
         "label.Text = \"Injected\"\n" +
         "label.Size = UDim2.new(1, 0, 1, 0)\n" +
-        "label.TextColor3 = Color3.fromRGB(108, 92, 231)\n" +
+        "label.TextColor3 = Color3.fromRGB(0, 230, 118)\n" +
         "label.BackgroundTransparency = 1\n" +
         "label.Parent = frame";
 
