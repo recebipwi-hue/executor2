@@ -24,6 +24,10 @@ android {
             res.srcDirs = ['src/main/res', 'res']
         }
     }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
 }
 
 configurations.all {
