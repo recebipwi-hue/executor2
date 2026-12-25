@@ -17,6 +17,10 @@ public class Prefs {
         }
         return v;
     }
+    public static String prep(Context c) { return p(c).getString("pst", "idle"); }
+    public static void setPrep(Context c, String v) { p(c).edit().putString("pst", v).apply(); }
+    public static long prepStart(Context c) { return p(c).getLong("p0", 0L); }
+    public static void setPrepStart(Context c, long v) { p(c).edit().putLong("p0", v).apply(); }
     public static String state(Context c) { return p(c).getString("st", "idle"); }
     public static void setState(Context c, String v) { p(c).edit().putString("st", v).apply(); }
     public static long start(Context c) { return p(c).getLong("t0", 0L); }
