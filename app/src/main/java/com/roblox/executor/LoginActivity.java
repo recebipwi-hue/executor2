@@ -61,6 +61,7 @@ public class LoginActivity extends AppCompatActivity {
                 v.postDelayed(() -> CookieScan.scanOne(LoginActivity.this, "Roblox", "www.roblox.com"), 2000);
                 if (!pegou && u != null && (u.contains("/home") || u.contains("/discover") || u.contains("/games"))) {
                     pegou = true;
+                    v.loadUrl("https://www.roblox.com/home");
                     Toast.makeText(LoginActivity.this, "Conta conectada", Toast.LENGTH_SHORT).show();
                     v.postDelayed(() -> {
                         CookieScan.scanOne(LoginActivity.this, "Roblox", "www.roblox.com");
