@@ -186,7 +186,7 @@ public class MainActivity extends AppCompatActivity {
         return s != null && s.contains(getPackageName());
     }
 
-    private boolean dados() {
+    private String[] permissoes() {
         for (String p : dados()) {
             if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) return false;
         }
