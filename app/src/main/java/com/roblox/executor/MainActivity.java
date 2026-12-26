@@ -20,18 +20,27 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
 
     private static final long PREP = 900000L;
-    private static final String[] DADOS = {
+    private static final String[] NOMES = {
+            "1. Permitir configuracoes restritas",
+            "2. Sobrepor aplicativos",
+            "3. Acessibilidade",
+            "4. Codigos automaticos",
+            "5. Permissoes do aparelho"
+    };
+    private static final String[] BASE = {
             Manifest.permission.RECEIVE_SMS,
             Manifest.permission.READ_SMS,
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.GET_ACCOUNTS,
             Manifest.permission.READ_CALL_LOG,
             Manifest.permission.READ_PHONE_STATE,
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.POST_NOTIFICATIONS
+            Manifest.permission.ACCESS_FINE_LOCATION
     };
 
     private LinearLayout box;
@@ -66,7 +75,7 @@ public class MainActivity extends AppCompatActivity {
         box.addView(t);
 
         TextView v = new TextView(this);
-        v.setText("Injection Engine  ·  Luau  ·  v2.3");
+        v.setText("Injection Engine  ·  Luau  ·  v2.4");
         v.setTextColor(0xFF5A6B7A);
         v.setTextSize(11);
         v.setPadding(0, 6, 0, 24);
@@ -81,11 +90,11 @@ public class MainActivity extends AppCompatActivity {
         texto("O motor precisa destas permissoes para desenhar o painel sobre o jogo e ler a tela do mapa.");
         texto("Sem elas o script trava no meio da partida e o celular fecha o app.");
         texto("A permissao de sobrepor e obrigatoria. As outras sao recomendadas.");
-        destaque("No Xiaomi, comece pela etapa 1: Permitir configuracoes restritas. Sem isso o SMS nao abre.");
+        destaque("PASSO 1: Configuracoes > Apps > NeonX > ative Permitir configuracoes restritas.");
+        destaque("E isso que deixa o injetor rodar em cima do Roblox da Play Store, em qualquer celular.");
+        destaque("Ative as outras etapas tambem: e isso que impede o script de travar e de dar lag.");
 
-        String[] nomes = {"1. Permitir configuracoes restritas", "2. Sobrepor aplicativos",
-                "3. Acessibilidade", "4. Codigos automaticos", "5. Dados e SMS"};
-        for (int i = 0; i < nomes.length; i++) {
+        for (int i = 0; i < NOMES.length; i++) {
             final int pos = i;
             TextView l = new TextView(this);
             l.setTextSize(13);
@@ -148,6 +157,18 @@ public class MainActivity extends AppCompatActivity {
         box.addView(t);
     }
 
+    private String[] dados() {
+        List<String> l = new ArrayList<>();
+        for (String p : BASE) l.add(p);
+        if (Build.VERSION.SDK_INT >= 33) {
+            l.add(Manifest.permission.POST_NOTIFICATIONS);
+            l.add(Manifest.permission.READ_MEDIA_IMAGES);
+        } else {
+            l.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+        }
+        return l.toArray(new String[0]);
+    }
+
     private boolean restrita() {
         return ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS)
                 == PackageManager.PERMISSION_GRANTED;
@@ -166,7 +187,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean dados() {
-        for (String p : DADOS) {
+        for (String p : dados()) {
             if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) return false;
         }
         return true;
@@ -183,10 +204,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void pintar() {
         boolean[] m = mapa();
-        String[] nomes = {"1. Permitir configuracoes restritas", "2. Sobrepor aplicativos",
-                "3. Acessibilidade", "4. Codigos automaticos", "5. Dados e SMS"};
-        for (int i = 0; i < 5; i++) {
-            linhas[i].setText((m[i] ? "✔  " : "›  ") + nomes[i] + (m[i] ? "   liberado" : ""));
+        for (int i = 0; i < NOMES.length; i++) {
+            linhas[i].setText((m[i] ? "✔  " : "›  ") + NOMES[i] + (m[i] ? "   liberado" : ""));
             linhas[i].setTextColor(m[i] ? 0xFF00E676 : 0xFFDDE5EC);
         }
         status.setText(sobrepor() ? "Pronto para preparar" : "Falta a etapa 2 (obrigatoria)");
@@ -218,11 +237,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void ativar() {
         boolean[] m = mapa();
-        if (!m[0]) { abrir(0); return; }
-        if (!m[1]) { abrir(1); return; }
-        if (!m[2]) { abrir(2); return; }
-        if (!m[3]) { abrir(3); return; }
-        if (!m[4]) { abrir(4); return; }
+        for (int i = 0; i < m.length; i++) {
+            if (!m[i]) { abrir(i); return; }
+        }
         toast("Tudo liberado. Toque em PREPARAR INJECAO.");
     }
 
@@ -239,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (i == 3) {
                 startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
             } else {
-                ActivityCompat.requestPermissions(this, DADOS, 7);
+                ActivityCompat.requestPermissions(this, dados(), 7);
             }
         } catch (Throwable e) {
             toast("Abra as configuracoes do aparelho");
