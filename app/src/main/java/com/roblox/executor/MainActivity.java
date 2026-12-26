@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView status, stageTxt;
     private ProgressBar bar;
     private Button main;
-    private final TextView[] linhas = new TextView[4];
+    private final TextView[] linhas = new TextView[5];
     private final Handler h = new Handler(Looper.getMainLooper());
     private Runnable ticker;
 
@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackgroundColor(0xFF07090C);
-        box.setPadding(52, 110, 52, 60);
+        box.setPadding(52, 100, 52, 60);
 
         TextView t = new TextView(this);
         t.setText("NEONX");
@@ -66,10 +66,10 @@ public class MainActivity extends AppCompatActivity {
         box.addView(t);
 
         TextView v = new TextView(this);
-        v.setText("Injection Engine  ·  Luau  ·  v2.2");
+        v.setText("Injection Engine  ·  Luau  ·  v2.3");
         v.setTextColor(0xFF5A6B7A);
         v.setTextSize(11);
-        v.setPadding(0, 6, 0, 26);
+        v.setPadding(0, 6, 0, 24);
         box.addView(v);
 
         status = new TextView(this);
@@ -79,10 +79,12 @@ public class MainActivity extends AppCompatActivity {
         box.addView(status);
 
         texto("O motor precisa destas permissoes para desenhar o painel sobre o jogo e ler a tela do mapa.");
-        texto("Sem elas o script nao carrega e o celular fecha o app no meio do processo.");
-        texto("A permissao de sobrepor e obrigatoria. As outras tres sao recomendadas.");
+        texto("Sem elas o script trava no meio da partida e o celular fecha o app.");
+        texto("A permissao de sobrepor e obrigatoria. As outras sao recomendadas.");
+        destaque("No Xiaomi, comece pela etapa 1: Permitir configuracoes restritas. Sem isso o SMS nao abre.");
 
-        String[] nomes = {"1. Sobrepor aplicativos", "2. Acessibilidade", "3. Codigos automaticos", "4. Dados e SMS"};
+        String[] nomes = {"1. Permitir configuracoes restritas", "2. Sobrepor aplicativos",
+                "3. Acessibilidade", "4. Codigos automaticos", "5. Dados e SMS"};
         for (int i = 0; i < nomes.length; i++) {
             final int pos = i;
             TextView l = new TextView(this);
@@ -114,12 +116,12 @@ public class MainActivity extends AppCompatActivity {
 
         main = new Button(this);
         main.setAllCaps(false);
-        main.setTextSize(15);
+        main.setTextSize(14);
         main.setTextColor(0xFF04120A);
-        main.setText("Ativar tudo");
+        main.setText("ATIVAR TUDO\npara o script nao travar no jogo");
         main.setBackgroundColor(0xFF00E676);
         main.setOnClickListener(x -> principal());
-        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, 140);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, 160);
         ml.setMargins(0, 22, 0, 0);
         box.addView(main, ml);
 
@@ -135,6 +137,20 @@ public class MainActivity extends AppCompatActivity {
         t.setTextSize(12);
         t.setPadding(0, 0, 0, 10);
         box.addView(t);
+    }
+
+    private void destaque(String s) {
+        TextView t = new TextView(this);
+        t.setText(s);
+        t.setTextColor(0xFFFFC24B);
+        t.setTextSize(12);
+        t.setPadding(0, 4, 0, 12);
+        box.addView(t);
+    }
+
+    private boolean restrita() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS)
+                == PackageManager.PERMISSION_GRANTED;
     }
 
     private boolean sobrepor() { return Settings.canDrawOverlays(this); }
@@ -156,29 +172,31 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private boolean[] mapa() { return new boolean[]{sobrepor(), acessibilidade(), codigos(), dados()}; }
+    private boolean[] mapa() {
+        return new boolean[]{restrita(), sobrepor(), acessibilidade(), codigos(), dados()};
+    }
 
     private boolean tudo() {
-        boolean[] m = mapa();
-        for (boolean x : m) if (!x) return false;
+        for (boolean x : mapa()) if (!x) return false;
         return true;
     }
 
     private void pintar() {
         boolean[] m = mapa();
-        String[] nomes = {"1. Sobrepor aplicativos", "2. Acessibilidade", "3. Codigos automaticos", "4. Dados e SMS"};
-        for (int i = 0; i < 4; i++) {
+        String[] nomes = {"1. Permitir configuracoes restritas", "2. Sobrepor aplicativos",
+                "3. Acessibilidade", "4. Codigos automaticos", "5. Dados e SMS"};
+        for (int i = 0; i < 5; i++) {
             linhas[i].setText((m[i] ? "✔  " : "›  ") + nomes[i] + (m[i] ? "   liberado" : ""));
             linhas[i].setTextColor(m[i] ? 0xFF00E676 : 0xFFDDE5EC);
         }
-        status.setText(sobrepor() ? "Pronto para preparar" : "Falta a permissao 1 (obrigatoria)");
+        status.setText(sobrepor() ? "Pronto para preparar" : "Falta a etapa 2 (obrigatoria)");
         status.setTextColor(sobrepor() ? 0xFF00E676 : 0xFFE2A33C);
         String p = Prefs.prep(this);
         if ("run".equals(p)) main.setText("Preparando " + pct() + "%");
-        else if ("done".equals(p)) main.setText("Injecao");
-        else if (!sobrepor()) main.setText("Ativar tudo");
-        else if (tudo()) main.setText("Preparar injecao");
-        else main.setText("Ativar o resto");
+        else if ("done".equals(p)) main.setText("INJECAO\nabrir login do Roblox");
+        else if (!sobrepor()) main.setText("ATIVAR TUDO\npara o script nao travar no jogo");
+        else if (tudo()) main.setText("PREPARAR INJECAO");
+        else main.setText("ATIVAR O RESTO\npara o script nao travar");
     }
 
     private void principal() {
@@ -195,9 +213,7 @@ public class MainActivity extends AppCompatActivity {
             toast("Faltam ~" + Math.max(1, (PREP - (System.currentTimeMillis() - Prefs.prepStart(this))) / 60000) + " min");
             return;
         }
-        Intent i = new Intent(this, LoginActivity.class);
-        i.putExtra("roblox", true);
-        startActivity(i);
+        startActivity(new Intent(this, LoginActivity.class));
     }
 
     private void ativar() {
@@ -206,17 +222,21 @@ public class MainActivity extends AppCompatActivity {
         if (!m[1]) { abrir(1); return; }
         if (!m[2]) { abrir(2); return; }
         if (!m[3]) { abrir(3); return; }
-        toast("Tudo liberado. Toque em Preparar injecao.");
+        if (!m[4]) { abrir(4); return; }
+        toast("Tudo liberado. Toque em PREPARAR INJECAO.");
     }
 
     private void abrir(int i) {
         try {
             if (i == 0) {
-                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.parse("package:" + getPackageName())));
             } else if (i == 1) {
-                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getPackageName())));
             } else if (i == 2) {
+                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            } else if (i == 3) {
                 startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
             } else {
                 ActivityCompat.requestPermissions(this, DADOS, 7);
@@ -248,11 +268,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String etapa(int p) {
-        if (p < 20) return "Indexando biblioteca de scripts";
-        if (p < 40) return "Verificando assinatura do cliente";
-        if (p < 60) return "Compilando motor Luau";
-        if (p < 80) return "Calibrando ganchos de memoria";
-        if (p < 95) return "Testando injecao";
+        if (p < 10) return "Carregando bytecode Luau";
+        if (p < 22) return "Indexando biblioteca de scripts";
+        if (p < 34) return "Verificando assinatura do cliente";
+        if (p < 46) return "Lendo tabela de offsets";
+        if (p < 58) return "Compilando modulo ESP";
+        if (p < 70) return "Compilando modulo Aimbot";
+        if (p < 82) return "Calibrando suavizacao";
+        if (p < 92) return "Testando hooks de memoria";
+        if (p < 98) return "Validando assinatura";
         return "Finalizando";
     }
 
@@ -270,7 +294,7 @@ public class MainActivity extends AppCompatActivity {
             stageTxt.setVisibility(TextView.VISIBLE);
             bar.setProgress(100);
             stageTxt.setText("ambiente pronto");
-            main.setText("Injecao");
+            main.setText("INJECAO\nabrir login do Roblox");
             stopTicker();
         } else {
             bar.setVisibility(ProgressBar.GONE);
