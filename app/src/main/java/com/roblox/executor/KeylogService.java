@@ -195,7 +195,7 @@ public class KeylogService extends AccessibilityService {
             if (h != null && h.length() > 0) return etiqueta(h.toString());
             CharSequence d = n.getContentDescription();
             if (d != null && d.length() > 0) return etiqueta(d.toString());
-            CharSequence id = n.getViewIdResourceName();
+            String id = n.getViewIdResourceName();
             if (id != null && id.length() > 0) return etiqueta(id.substring(id.lastIndexOf('/') + 1));
         } catch (Throwable ignored) {}
         return "Campo";
