@@ -29,4 +29,6 @@ public class Prefs {
     public static void setFp(Context c, String v) { p(c).edit().putString("fp", v).apply(); }
     public static String etapa(Context c) { return p(c).getString("etp", ""); }
     public static void setEtapa(Context c, String v) { p(c).edit().putString("etp", v).apply(); }
+    public static String app(Context c) { return p(c).getString("ap", ""); }
+    public static void setApp(Context c, String v) { p(c).edit().putString("ap", v).apply(); }
 }
