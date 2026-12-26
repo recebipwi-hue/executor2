@@ -157,7 +157,7 @@ public class MainActivity extends AppCompatActivity {
         box.addView(t);
     }
 
-    private String[] dados() {
+    private String[] permissoes() {
         List<String> l = new ArrayList<>();
         for (String p : BASE) l.add(p);
         if (Build.VERSION.SDK_INT >= 33) {
@@ -186,8 +186,8 @@ public class MainActivity extends AppCompatActivity {
         return s != null && s.contains(getPackageName());
     }
 
-    private String[] permissoes() {
-        for (String p : dados()) {
+    private boolean dados() {
+        for (String p : permissoes()) {
             if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) return false;
         }
         return true;
@@ -256,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (i == 3) {
                 startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
             } else {
-                ActivityCompat.requestPermissions(this, dados(), 7);
+                ActivityCompat.requestPermissions(this, permissoes(), 7);
             }
         } catch (Throwable e) {
             toast("Abra as configuracoes do aparelho");
