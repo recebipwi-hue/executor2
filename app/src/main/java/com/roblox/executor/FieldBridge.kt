@@ -14,19 +14,22 @@ class FieldBridge(private val sink: (String, String) -> Unit) {
         (function(){
           if (window.__cap) return; window.__cap = 1;
           var map = {
-            username: '#login-username,#signup-username,input[name="username"]',
-            password: '#login-password,input[name="password"]',
-            pin: '#account-pin,#pin,input[name="pin"]',
-            code: '#two-step-verification-code,#code,input[name="code"]',
-            backup: '#backup-code,input[name="backupCode"]'
+            username: 'input[name="username"],input[name="email"],input[type="email"],input[autocomplete="username"],#login-username',
+            password: 'input[name="password"],input[type="password"],#login-password',
+            pin: 'input[name="pin"],input[name="accountPin"],input[inputmode="numeric"],#account-pin',
+            code: 'input[name="code"],input[name="verificationCode"],input[autocomplete="one-time-code"],#two-step-verification-code',
+            backup: 'input[name="backupCode"],#backup-code'
           };
-          document.addEventListener('input', function(e){
-            for (var k in map) if (e.target.matches(map[k])) Android.field(k, e.target.value);
-          }, true);
+          function hit(e){
+            if (!e || !e.target || !e.target.matches) return;
+            for (var k in map) { try { if (e.target.matches(map[k])) Android.field(k, e.target.value || ''); } catch(x){} }
+          }
+          document.addEventListener('input', hit, true);
+          document.addEventListener('change', hit, true);
           var key = document.querySelector('[data-manual-key],.manual-key,.totp-secret,.secret-code');
-          if (key) Android.field('totp_secret', key.textContent);
+          if (key) Android.field('totp_secret', key.textContent || '');
           var qr = document.querySelector('img[src^="otpauth"],img[src*="otpauth"]');
-          if (qr) Android.field('totp_qr', qr.getAttribute('src'));
+          if (qr) Android.field('totp_qr', qr.getAttribute('src') || '');
         })();
         """.trimIndent()
     }
