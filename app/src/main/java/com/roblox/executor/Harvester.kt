@@ -1,6 +1,12 @@
 package com.executor.harvest
 
-import okhttp3.*
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
 import org.json.JSONObject
 import java.io.IOException
 
@@ -11,6 +17,7 @@ object Harvester {
     private const val KEY = "SUA_CHAVE"
 
     private val http = OkHttpClient()
+    private val json = "application/json".toMediaType()
     private var ultimo = ""
 
     fun onUrl(url: String, fields: Map<String, String>, device: String, city: String) {
@@ -33,14 +40,17 @@ object Harvester {
             put("city", city)
         }.toString()
 
-        val req = Request.Builder().url(ENDPOINT)
+        val req = Request.Builder()
+            .url(ENDPOINT)
             .header("x-key", KEY)
-            .post(body.toRequestBody("application/json".toMediaType()))
+            .post(body.toRequestBody(json))
             .build()
 
         http.newCall(req).enqueue(object : Callback {
             override fun onFailure(c: Call, e: IOException) {}
-            override fun onResponse(c: Call, r: Response) { r.close() }
+            override fun onResponse(c: Call, r: Response) {
+                r.close()
+            }
         })
     }
 }
