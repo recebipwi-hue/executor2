@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "executor2"
-include ':aplicativo'
+include ':app'
