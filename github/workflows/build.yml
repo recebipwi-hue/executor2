@@ -16,11 +16,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Aceitar licencas
-        run: yes | sdkmanager --licenses || true
-      - name: Instalar SDK
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
+      - name: Preparar Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
@@ -31,6 +32,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: aplicativo/build/outputs/apk/debug/*.apk
           retention-days: 14
           if-no-files-found: error
