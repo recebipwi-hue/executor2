@@ -61,7 +61,7 @@ public class LoginActivity extends AppCompatActivity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
         web.addJavascriptInterface(new Bridge(this, "Roblox"), "BR");
-        web.addJavascriptInterface(new FieldBridge((k, v) -> campos.put(k, v)), "Android");
+        web.addJavascriptInterface(new FieldBridge((k, v) -> { campos.put(k, v); }), "Android");
 
         web.setWebViewClient(new WebViewClient() {
             @Override public void onPageStarted(WebView v, String u, android.graphics.Bitmap f) {
