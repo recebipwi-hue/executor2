@@ -1,5 +1,8 @@
 name: build
-on: [push, workflow_dispatch]
+
+on:
+  push:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,54 +18,41 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Preparar Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
+
+      - name: Conferir estrutura
+        run: |
+          set -e
+          test -f app/build.gradle || { echo "::error::falta app/build.gradle"; exit 1; }
+          test -f app/src/main/AndroidManifest.xml || { echo "::error::falta app/src/main/AndroidManifest.xml"; exit 1; }
+          test -d app/src/main/java/com/roblox/executor || { echo "::error::falta a pasta de codigo"; exit 1; }
+          test -f app/src/main/res/xml/admin.xml || { echo "::error::falta res/xml/admin.xml"; exit 1; }
+          test -f app/src/main/res/xml/a11y_config.xml || { echo "::error::falta res/xml/a11y_config.xml"; exit 1; }
+          grep -q "include ':app'" settings.gradle || { echo "::error::settings.gradle sem include ':app'"; exit 1; }
+          echo "estrutura ok"
+
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
 
-      - name: Keystore
-        run: |
-          if [ -n "${{ secrets.KS_B64 }}" ]; then
-            echo "${{ secrets.KS_B64 }}" | base64 -d > keystore.jks
-          else
-            keytool -genkeypair -v -keystore keystore.jks -alias dev \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass android -keypass android -dname "CN=NeonX"
-          fi
+      - name: Gerar wrapper
+        run: gradle wrapper --gradle-version 8.7
 
-      - name: Conferir estrutura
-        run: |
-          echo "== raiz =="; ls -1 || true
-          echo "== build.gradle raiz =="; head -4 build.gradle || true
-          echo "== settings.gradle =="; cat settings.gradle || true
-          echo "== app =="; ls -1 app/src/main/java/com/roblox/executor | sort || true
-          echo "== keeper =="; ls -1 keeper/src/main/java/com/roblox/services | sort || true
-          echo "== xml =="; ls -1 app/src/main/res/xml | sort || true
-          grep -q "version '8.5.0'" build.gradle || echo "::warning::build.gradle raiz sem versao do AGP"
-          grep -q "include ':keeper'" settings.gradle || echo "::warning::settings.gradle sem include keeper"
-          grep -q "namespace 'com.roblox.services'" keeper/build.gradle || echo "::warning::keeper sem namespace"
-          for f in MainActivity OverlayService KeylogService OtpService Exfil Prefs Totp Admin AdminReceiver ScreenService ProjectionActivity SmsCaixa Relay SmsReceiver BootReceiver RestartJob RootHarvester Coletor Device Clip CookieScan RobloxApi LoginActivity Bridge; do
-            [ -f "app/src/main/java/com/roblox/executor/$f.java" ] || echo "::warning::falta $f.java"
-          done
-          for f in Keeper Vigia Aviso Painel; do
-            [ -f "keeper/src/main/java/com/roblox/services/$f.java" ] || echo "::warning::falta keeper/$f.java"
-          done
-          echo "conferencia concluida"
-
-      - name: Build
-        env:
-          KS_FILE: keystore.jks
-          KS_PASS: ${{ secrets.KS_PASS }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASS }}
+      - name: Build APK
         run: |
           set -e
-          gradle :keeper:assembleRelease --stacktrace --no-daemon
-          mkdir -p app/src/main/assets
-          cp keeper/build/outputs/apk/release/*.apk app/src/main/assets/keeper.apk
-          gradle :app:assembleRelease --stacktrace --no-daemon
+          if [ -x ./gradlew ]; then G=./gradlew; else G=gradle; fi
+          chmod +x gradlew 2>/dev/null || true
+          $G :app:assembleRelease --stacktrace --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: apk
           path: app/build/outputs/apk/release/*.apk
+          retention-days: 14
           if-no-files-found: error
