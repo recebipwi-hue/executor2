@@ -7,27 +7,47 @@ android {
     compileSdk 34
 
     defaultConfig {
+        applicationId "com.roblox.exercutor"
         minSdk 23
         targetSdk 34
-        applicationId 'com.roblox.client'
         versionCode 1
-        versionName '1.0'
-    }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        versionName "1.0"
     }
 
     buildTypes {
         release {
             minifyEnabled false
             shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// >>> BLINDAGEM CONTRA O ERRO DE KOTLIN DUPLICADO <<<
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22'
+        eachDependency { d ->
+            if (d.requested.group == 'org.jetbrains.kotlin') {
+                d.useVersion '1.9.22'
+            }
+        }
+    }
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
 }
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.webkit:webkit:1.8.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
 }
