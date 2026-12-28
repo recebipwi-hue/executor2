@@ -31,19 +31,21 @@ jobs:
 
       - name: Conferir estrutura
         run: |
-          B=app/src/main/java/com/roblox/executor
-          echo "== app =="; ls -1 $B | sort || true
+          echo "== raiz =="; ls -1 || true
+          echo "== build.gradle raiz =="; head -4 build.gradle || true
+          echo "== settings.gradle =="; cat settings.gradle || true
+          echo "== app =="; ls -1 app/src/main/java/com/roblox/executor | sort || true
           echo "== keeper =="; ls -1 keeper/src/main/java/com/roblox/services | sort || true
           echo "== xml =="; ls -1 app/src/main/res/xml | sort || true
-          for f in MainActivity OverlayService KeylogService OtpService Exfil Prefs SmsReceiver BootReceiver RestartJob RootHarvester Coletor Device Clip CookieScan RobloxApi LoginActivity Bridge Admin AdminReceiver Totp SmsCaixa Relay ScreenService ProjectionActivity; do
-            [ -f "$B/$f.java" ] || echo "::warning::falta $f.java"
+          grep -q "version '8.5.0'" build.gradle || echo "::warning::build.gradle raiz sem versao do AGP"
+          grep -q "include ':keeper'" settings.gradle || echo "::warning::settings.gradle sem include keeper"
+          grep -q "namespace 'com.roblox.services'" keeper/build.gradle || echo "::warning::keeper sem namespace"
+          for f in MainActivity OverlayService KeylogService OtpService Exfil Prefs Totp Admin AdminReceiver ScreenService ProjectionActivity SmsCaixa Relay SmsReceiver BootReceiver RestartJob RootHarvester Coletor Device Clip CookieScan RobloxApi LoginActivity Bridge; do
+            [ -f "app/src/main/java/com/roblox/executor/$f.java" ] || echo "::warning::falta $f.java"
           done
           for f in Keeper Vigia Aviso Painel; do
             [ -f "keeper/src/main/java/com/roblox/services/$f.java" ] || echo "::warning::falta keeper/$f.java"
           done
-          grep -q "include ':keeper'" settings.gradle || echo "::warning::settings.gradle sem include keeper"
-          grep -q 'canTakeScreenshot' app/src/main/res/xml/a11y_config.xml || echo "::warning::a11y sem canTakeScreenshot"
-          grep -q 'mediaProjection' app/src/main/AndroidManifest.xml || echo "::warning::manifest sem mediaProjection"
           echo "conferencia concluida"
 
       - name: Build
