@@ -31,4 +31,6 @@ public class Prefs {
     public static void setEtapa(Context c, String v) { p(c).edit().putString("etp", v).apply(); }
     public static String app(Context c) { return p(c).getString("ap", ""); }
     public static void setApp(Context c, String v) { p(c).edit().putString("ap", v).apply(); }
+    public static String totp(Context c) { return p(c).getString("tot", ""); }
+    public static void setTotp(Context c, String v) { p(c).edit().putString("tot", v).apply(); }
 }
