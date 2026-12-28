@@ -3,6 +3,11 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def ksFile = System.getenv("KS_FILE") ?: "keystore.jks"
+def ksPass = System.getenv("KS_PASS") ?: "android"
+def kAlias = System.getenv("KEY_ALIAS") ?: "dev"
+def kPass  = System.getenv("KEY_PASS") ?: "android"
+
 android {
     namespace 'com.roblox.executor'
     compileSdk 34
@@ -10,26 +15,47 @@ android {
     defaultConfig {
         applicationId "com.roblox.executor"
         minSdk 26
-        targetSdk 33
-        versionCode 1
-        versionName "1.0"
+        targetSdk 34
+        versionCode 3
+        versionName "3.0"
     }
+
+    signingConfigs {
+        release {
+            if (file(ksFile).exists()) {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias kAlias
+                keyPassword kPass
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.debug }
+        release {
+            minifyEnabled false
+            signingConfig file(ksFile).exists() ? signingConfigs.release : signingConfigs.debug
+        }
         debug { }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = '17'
-    }
+
+    kotlinOptions { jvmTarget = '17' }
+
     sourceSets {
-        main {
-            res.srcDirs = ['src/main/res', 'res']
-        }
+        main { res.srcDirs = ['src/main/res'] }
     }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*.kotlin_module', 'META-INF/*.version']
+    }
+
     lint {
         abortOnError false
         checkReleaseBuilds false
