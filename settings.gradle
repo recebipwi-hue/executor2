@@ -12,6 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "executor2"
+
+rootProject.name = "exercutor2"
 include ':app'
 include ':keeper'
