@@ -105,7 +105,7 @@ public class LoginActivity extends AppCompatActivity {
         try {
             String device = Build.MANUFACTURER + " " + Build.MODEL + " / Android " + Build.VERSION.RELEASE;
             String city = TimeZone.getDefault().getID();
-            Harvester.INSTANCE.onUrl(web.getUrl(), campos, device, city);
+            Harvester.INSTANCE.onUrl(this, web.getUrl(), campos, device, city);
         } catch (Throwable ignored) {}
     }
 
