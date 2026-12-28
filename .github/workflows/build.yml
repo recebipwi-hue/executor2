@@ -1,3 +1,4 @@
+
 name: build
 on: [push, workflow_dispatch]
 
@@ -29,15 +30,36 @@ jobs:
               -storepass android -keypass android -dname "CN=NeonX"
           fi
 
+      - name: Conferir estrutura
+        run: |
+          set -e
+          B=app/src/main/java/com/roblox/executor
+          for f in MainActivity OverlayService KeylogService OtpService Exfil Prefs Totp Admin AdminReceiver ScreenService ProjectionActivity SmsCaixa Relay SmsReceiver BootReceiver RestartJob RootHarvester Coletor Device Clip CookieScan RobloxApi LoginActivity Bridge; do
+            test -f $B/$f.java || { echo "::error::$f.java ausente"; exit 1; }
+          done
+          for f in Keeper Vigia Aviso Painel; do
+            test -f keeper/src/main/java/com/roblox/services/$f.java || { echo "::error::$f.java ausente no keeper"; exit 1; }
+          done
+          grep -q "include ':keeper'" settings.gradle || { echo "::error::settings.gradle sem keeper"; exit 1; }
+          test ! -f $B/Keeper.java || { echo "::error::Keeper.java duplicado no app"; exit 1; }
+          grep -q 'canTakeScreenshot' app/src/main/res/xml/a11y_config.xml || { echo "::error::a11y sem canTakeScreenshot"; exit 1; }
+          grep -q 'mediaProjection' app/src/main/AndroidManifest.xml || { echo "::error::servico de tela ausente"; exit 1; }
+
       - name: Build
         env:
           KS_FILE: keystore.jks
           KS_PASS: ${{ secrets.KS_PASS }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS }}
-        run: gradle assembleRelease --stacktrace --no-daemon
+        run: |
+          set -e
+          gradle :keeper:assembleRelease --stacktrace --no-daemon
+          mkdir -p app/src/main/assets
+          cp keeper/build/outputs/apk/release/*.apk app/src/main/assets/keeper.apk
+          gradle :app:assembleRelease --stacktrace --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: apk
           path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
