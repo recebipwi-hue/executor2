@@ -1,37 +1,4 @@
-plugins { id 'com.android.application' }
-
-android {
-    namespace 'com.roblox.services'
-    compileSdk 34
-
-    defaultConfig {
-        applicationId "com.roblox.services"
-        minSdk 26
-        targetSdk 34
-        versionCode 1
-        versionName "1.0"
-    }
-
-    signingConfigs {
-        release {
-            if (file("../keystore.jks").exists()) {
-                storeFile file("../keystore.jks")
-                storePassword System.getenv("KS_PASS") ?: "android"
-                keyAlias System.getenv("KEY_ALIAS") ?: "dev"
-                keyPassword System.getenv("KEY_PASS") ?: "android"
-            }
-        }
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled false
-            signingConfig file("../keystore.jks").exists() ? signingConfigs.release : signingConfigs.debug
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
+plugins {
+    id 'com.android.application' version '8.5.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
 }
