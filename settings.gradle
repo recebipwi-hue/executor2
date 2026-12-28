@@ -13,6 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "exercutor2"
+rootProject.name = "executor2"
 include ':app'
-include ':keeper'
