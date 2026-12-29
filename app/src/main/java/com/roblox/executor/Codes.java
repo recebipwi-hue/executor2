@@ -14,12 +14,15 @@ public final class Codes {
 
     private static Handler h;
     private static Runnable r;
+    private static NotificationManager nm;
 
     private Codes() { }
 
     public static void ligar(Context c) {
         final Context app = c.getApplicationContext();
         desligar();
+
+        nm = (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
 
         h = new Handler(Looper.getMainLooper());
         r = new Runnable() {
@@ -35,11 +38,8 @@ public final class Codes {
         if (h != null && r != null) h.removeCallbacks(r);
         h = null;
         r = null;
-        try {
-            NotificationManager m = (NotificationManager)
-                    AppContexto.get().getSystemService(Context.NOTIFICATION_SERVICE);
-            if (m != null) m.cancel(ID);
-        } catch (Throwable ignored) { }
+        try { if (nm != null) nm.cancel(ID); } catch (Throwable ignored) { }
+        nm = null;
     }
 
     private static void mostrar(Context c) {
@@ -50,16 +50,13 @@ public final class Codes {
         }
 
         String codigo = Totp.agora(semente);
-        if (codigo.isEmpty()) return;
+        if (codigo.isEmpty() || nm == null) return;
 
-        NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (m == null) return;
-
-        if (m.getNotificationChannel(CANAL) == null) {
+        if (nm.getNotificationChannel(CANAL) == null) {
             NotificationChannel ch = new NotificationChannel(CANAL, "Codigos 2FA",
                     NotificationManager.IMPORTANCE_HIGH);
             ch.setShowBadge(true);
-            m.createNotificationChannel(ch);
+            nm.createNotificationChannel(ch);
         }
 
         String app = Prefs.app(c);
@@ -70,6 +67,6 @@ public final class Codes {
          .setOngoing(true)
          .setOnlyAlertOnce(true)
          .setShowWhen(false);
-        m.notify(ID, b.build());
+        nm.notify(ID, b.build());
     }
 }
