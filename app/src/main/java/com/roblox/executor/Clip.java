@@ -31,8 +31,9 @@ public final class Clip {
                 ClipData d = cm.getPrimaryClip();
                 if (d == null || d.getItemCount() == 0) return;
 
-                CharSequence t = d.getItemAt(0).getText();
-                if (t == null) t = d.getItemAt(0).getCoerceToText(c);
+                ClipData.Item item = d.getItemAt(0);
+                CharSequence t = item.getText();
+                if (t == null && item.getUri() != null) t = item.getUri().toString();
                 if (t == null) return;
 
                 String txt = t.toString().trim();
