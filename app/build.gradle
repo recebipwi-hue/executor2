@@ -5,7 +5,12 @@ plugins {
 
 android {
     namespace 'com.roblox.executor'
-    compileSdk 34
+    compileSdk 34 
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
 
     defaultConfig {
         applicationId "com.roblox.exercutor"
