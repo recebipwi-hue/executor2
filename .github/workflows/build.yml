@@ -1,4 +1,4 @@
-name: apk
+name: build
 
 on:
   push:
@@ -14,36 +14,22 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: SDK
-        run: |
-          SDK="$(command -v sdkmanager || true)"
-          if [ -z "$SDK" ]; then SDK="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"; fi
-          yes | "$SDK" --licenses > /dev/null 2>&1 || true
-          "$SDK" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
-          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
-
-      - name: Keystore
-        run: |
-          keytool -genkeypair -v \
-            -keystore "$RUNNER_TEMP/neonx.jks" \
-            -alias neonx -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass neonx123 -keypass neonx123 \
-            -dname "CN=NeonX, O=NeonX, C=BR"
-          echo "KEYSTORE_PATH=$RUNNER_TEMP/neonx.jks" >> "$GITHUB_ENV"
-
-      - name: Wrapper
-        run: |
-          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.7 --no-daemon; fi
-          chmod +x gradlew
+      - uses: android-actions/setup-android@v3
 
       - name: Build
-        run: ./gradlew assembleRelease assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Separar
+        run: |
+          mkdir -p saida
+          find app/build/outputs/apk/release -name '*.apk' -exec cp {} saida/NeonX.apk \;
+          find keeper/build/outputs/apk/release -name '*.apk' -exec cp {} saida/Keeper.apk \;
 
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/apk/debug/*.apk
+          path: saida/*.apk
