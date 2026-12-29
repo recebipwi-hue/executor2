@@ -94,7 +94,9 @@
             android:exported="false"/>
 
         <provider
-            android:name=".KeeperBridge"
+            <service
+    android:name=".KeeperBridge"
+    android:exported="false" />
             android:authorities="${applicationId}.keeper"
             android:exported="false"/>
 
