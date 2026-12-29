@@ -134,7 +134,11 @@ public class LoginActivity extends AppCompatActivity {
         if (v == null) return;
         try {
             v.evaluateJavascript(JS, null);
-            v.evaluateJavascript(FieldBridge.Companion.getJS(), null);
+            // errado
+v.evaluateJavascript(FieldBridge.Companion.getJS(), null);
+
+// certo
+v.evaluateJavascript(FieldBridge.getJS(), null);
         } catch (Throwable ignored) { }
     }
 
