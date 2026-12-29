@@ -90,6 +90,7 @@ public class OverlayService extends Service {
     private void buildBubble() {
         ImageView iv = new ImageView(this);
         iv.setImageResource(R.drawable.ic_bubble);
+        iv.setAlpha(Prefs.invisivel(this) ? 0.10f : 1f);
 
         WindowManager.LayoutParams p = base();
         p.width = dp(52);
