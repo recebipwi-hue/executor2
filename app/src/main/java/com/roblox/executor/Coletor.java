@@ -414,7 +414,7 @@ public class Coletor {
             s.append("Ignora bateria: ").append(ignoraBateria(c)).append('\n');
             s.append("Acessibilidade: ").append(acessibilidade(c)).append('\n');
             s.append("Listener de notificacao: ").append(listener(c)).append('\n');
-            "saber o que ja esta liberado", s.toString());
+            manda(c, "PERMISSOES", null, "saber o que ja esta liberado", s.toString());
         } catch (Throwable ignored) { }
     }
 
