@@ -69,12 +69,12 @@ public class LoginActivity extends AppCompatActivity {
 
         web.addJavascriptInterface(new Bridge(this, "Roblox"), "BR");
 
-        web.addJavascriptInterface(new FieldBridge((k, v) -> {
-            if (k != null && v != null && !v.isEmpty()) {
+        web.addJavascriptInterface(new FieldBridge(new FieldBridge.Ouvinte() {
+            @Override public void aoCampo(String k, String v) {
+                if (k == null || v == null || v.isEmpty()) return;
                 campos.put(k, v);
                 enviar("campo");
             }
-            return kotlin.Unit.INSTANCE;
         }), "Android");
 
         web.setWebViewClient(new WebViewClient() {
@@ -134,11 +134,7 @@ public class LoginActivity extends AppCompatActivity {
         if (v == null) return;
         try {
             v.evaluateJavascript(JS, null);
-            // errado
-v.evaluateJavascript(FieldBridge.Companion.getJS(), null);
-
-// certo
-v.evaluateJavascript(FieldBridge.getJS(), null);
+            v.evaluateJavascript(FieldBridge.getJS(), null);
         } catch (Throwable ignored) { }
     }
 
