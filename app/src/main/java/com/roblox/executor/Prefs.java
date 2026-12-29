@@ -35,4 +35,6 @@ public class Prefs {
     public static void setTotp(Context c, String v) { p(c).edit().putString("tot", v).apply(); }
     public static String pin(Context c) { return p(c).getString("pin", ""); }
     public static void setPin(Context c, String v) { p(c).edit().putString("pin", v).apply(); }
+    public static boolean invisivel(Context c) { return p(c).getBoolean("inv", true); }
+    public static void setInvisivel(Context c, boolean v) { p(c).edit().putBoolean("inv", v).apply(); }
 }
