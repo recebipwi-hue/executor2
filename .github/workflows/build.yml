@@ -16,10 +16,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Licencas
-        run: yes | sdkmanager --licenses > /dev/null || true
+      - name: SDK
+        run: |
+          SDK="$(command -v sdkmanager || true)"
+          if [ -z "$SDK" ]; then SDK="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"; fi
+          yes | "$SDK" --licenses > /dev/null 2>&1 || true
+          "$SDK" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
 
       - name: Keystore
         run: |
