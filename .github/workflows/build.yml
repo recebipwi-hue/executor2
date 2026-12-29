@@ -33,10 +33,13 @@ jobs:
             -dname "CN=NeonX, O=NeonX, C=BR"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/neonx.jks" >> "$GITHUB_ENV"
 
-      - name: Build
+      - name: Wrapper
         run: |
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.7 --no-daemon; fi
           chmod +x gradlew
-          ./gradlew assembleRelease assembleDebug --no-daemon
+
+      - name: Build
+        run: ./gradlew assembleRelease assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
