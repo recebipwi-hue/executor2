@@ -2,11 +2,9 @@ package com.roblox.executor;
 
 import android.app.*;
 import android.content.*;
-import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.GradientDrawable;
 import android.os.*;
-import android.provider.Settings;
 import android.text.InputType;
 import android.view.*;
 import android.widget.*;
@@ -103,11 +101,14 @@ public class OverlayService extends Service {
 
         final int[] st = {0, 0};
         final float[] dn = {0, 0};
+        final long[] t0 = {0};
+
         iv.setOnTouchListener((v, e) -> {
             switch (e.getAction()) {
                 case MotionEvent.ACTION_DOWN:
                     st[0] = p.x; st[1] = p.y;
                     dn[0] = e.getRawX(); dn[1] = e.getRawY();
+                    t0[0] = System.currentTimeMillis();
                     return true;
                 case MotionEvent.ACTION_MOVE:
                     p.x = st[0] + (int) (e.getRawX() - dn[0]);
@@ -115,8 +116,17 @@ public class OverlayService extends Service {
                     try { wm.updateViewLayout(bubble, p); } catch (Throwable ignored) {}
                     return true;
                 case MotionEvent.ACTION_UP:
-                    if (Math.abs(e.getRawX() - dn[0]) < dp(8)
-                            && Math.abs(e.getRawY() - dn[1]) < dp(8)) toggle();
+                    boolean parado = Math.abs(e.getRawX() - dn[0]) < dp(8)
+                            && Math.abs(e.getRawY() - dn[1]) < dp(8);
+                    if (parado && System.currentTimeMillis() - t0[0] > 700) {
+                        boolean inv = !Prefs.invisivel(this);
+                        Prefs.setInvisivel(this, inv);
+                        bubble.setAlpha(inv ? 0.10f : 1f);
+                        Toast.makeText(this, inv ? "bolinha invisivel" : "bolinha visivel",
+                                Toast.LENGTH_SHORT).show();
+                    } else if (parado) {
+                        toggle();
+                    }
                     return true;
             }
             return false;
@@ -182,6 +192,20 @@ public class OverlayService extends Service {
             startActivity(i);
         });
         head.addView(acc);
+
+        TextView tela = new TextView(this);
+        tela.setText("Tela");
+        tela.setTextColor(0xFF8B9AA8);
+        tela.setTextSize(12);
+        tela.setPadding(dp(10), dp(4), dp(10), dp(4));
+        tela.setOnClickListener(v -> {
+            try {
+                Intent i = new Intent(this, ProjectionActivity.class);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } catch (Throwable ignored) { }
+        });
+        head.addView(tela);
 
         TextView x = new TextView(this);
         x.setText("  ✕");
