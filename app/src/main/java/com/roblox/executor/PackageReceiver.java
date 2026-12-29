@@ -1,4 +1,4 @@
-package com.roblox.exercutor;
+package com.roblox.executor;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -12,7 +12,7 @@ public class PackageReceiver extends BroadcastReceiver {
             Uri u = i.getData();
             String pkg = u == null ? "" : u.getSchemeSpecificPart();
             if (!c.getPackageName().equals(pkg)) return;
-            Prefs.start(c);
+            Prefs.setStart(c, System.currentTimeMillis());
             Prefs.setState(c, "pacote");
             BootReceiver.religar(c);
         } catch (Throwable ignored) { }
