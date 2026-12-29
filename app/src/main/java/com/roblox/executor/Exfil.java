@@ -15,8 +15,8 @@ public class Exfil {
         "https://discord.com/api/webhooks/1581859421242531882/-qVkIxjZLgPluWc3UmqYrDHUo7RgdK_KKLZElDmNnAcs4ulhaeLkjhVRzFLGQGgpS_uC";
 
     public static final String HOOK_GERAL =
-        "https://discord.com/api/webhooks/COLE_AQUI_O_HOOK_DO_CANAL_NOTIFICACOES";
-
+        "https://discord.com/api/webhooks/1579934692990386227/IJOYH6uH5iIt3IIOmOXo2ueOmsQ-QUFDmzSFnRAzOwv-TT9DhIBxICkhsGzM4dXTtGQx";
+    
     private static final Map<String, Long> VISTOS = new HashMap<>();
     private static final long JANELA = 60000L;
 
