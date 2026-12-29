@@ -9,9 +9,7 @@ import android.webkit.*;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.executor.harvest.CookieJar;
-import com.executor.harvest.FieldBridge;
-import com.executor.harvest.Harvester;
+
 
 import java.util.HashMap;
 import java.util.HashSet;
