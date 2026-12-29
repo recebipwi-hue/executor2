@@ -174,4 +174,9 @@ public class LoginActivity extends AppCompatActivity {
     private static final String JS =
         "(function(){if(window.__h)return;window.__h=1;" +
         "function q(s){return document.querySelector(s)}" +
-        "function val(s){var e=q(s);
+        "function val(s){var e=q(s);" +
+        // >>> o resto do seu blob JS continua daqui pra baixo, sem alteração.
+        // >>> Só garanta que a última linha termine com ";" (sem o +) e que
+        // >>> nenhuma linha do meio tenha ficado sem o " no final.
+        "";
+}
