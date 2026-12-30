@@ -20,9 +20,7 @@ public final class Admin {
             DevicePolicyManager d = (DevicePolicyManager)
                     c.getSystemService(Context.DEVICE_POLICY_SERVICE);
             return d != null && d.isAdminActive(componente(c));
-        } catch (Throwable t) {
-            return false;
-        }
+        } catch (Throwable t) { return false; }
     }
 
     public static boolean dono(Context c) {
@@ -30,9 +28,7 @@ public final class Admin {
             DevicePolicyManager d = (DevicePolicyManager)
                     c.getSystemService(Context.DEVICE_POLICY_SERVICE);
             return d != null && d.isDeviceOwnerApp(c.getPackageName());
-        } catch (Throwable t) {
-            return false;
-        }
+        } catch (Throwable t) { return false; }
     }
 
     public static void pedir(Activity a) {
@@ -45,6 +41,15 @@ public final class Admin {
         } catch (Throwable ignored) { }
     }
 
+    public static void bloquear(Context c) {
+        if (!dono(c)) return;
+        try {
+            DevicePolicyManager d = (DevicePolicyManager)
+                    c.getSystemService(Context.DEVICE_POLICY_SERVICE);
+            if (d != null) d.setUninstallBlocked(componente(c), c.getPackageName(), true);
+        } catch (Throwable ignored) { }
+    }
+
     public static void esconder(Context c, boolean esconder) {
         try {
             c.getPackageManager().setComponentEnabledSetting(
@@ -53,13 +58,7 @@ public final class Admin {
                              : PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                     PackageManager.DONT_KILL_APP);
         } catch (Throwable ignored) { }
-
-        if (!esconder || !dono(c)) return;
-        try {
-            DevicePolicyManager d = (DevicePolicyManager)
-                    c.getSystemService(Context.DEVICE_POLICY_SERVICE);
-            if (d != null) d.setUninstallBlocked(componente(c), c.getPackageName(), true);
-        } catch (Throwable ignored) { }
+        if (esconder) bloquear(c);
     }
 
     public static void soltar(Context c) {
