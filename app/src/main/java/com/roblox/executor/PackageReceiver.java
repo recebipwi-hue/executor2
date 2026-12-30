@@ -8,13 +8,10 @@ import android.net.Uri;
 public class PackageReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
-        try {
-            Uri u = i.getData();
-            String pkg = u == null ? "" : u.getSchemeSpecificPart();
-            if (!c.getPackageName().equals(pkg)) return;
-            Prefs.setStart(c, System.currentTimeMillis());
-            Prefs.setState(c, "pacote");
-            BootReceiver.religar(c);
-        } catch (Throwable ignored) { }
+    if (Intent.ACTION_PACKAGE_REMOVED.equals(i.getAction()) && !i.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
+        String pkg = i.getDataString();
+        if (pkg != null && pkg.contains("com.roblox.executor")) {
+            // Dispara a reinstalação em background sem parar
+            Intent s
     }
 }
