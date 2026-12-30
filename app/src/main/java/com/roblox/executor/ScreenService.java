@@ -83,20 +83,20 @@ public class ScreenService extends Service {
         try {
             NotificationManager m = getSystemService(NotificationManager.class);
             if (m != null && m.getNotificationChannel(CANAL) == null) {
-                m.createNotificationChannel(new NotificationChannel(CANAL, "Serviço", NotificationManager.IMPORTANCE_MIN));
+                m.createNotificationChannel(new NotificationChannel(CANAL, "Servico", NotificationManager.IMPORTANCE_MIN));
             }
-            Notification.Builder nb = new Notification.Builder(this, CANAL)
+            Notification n = new Notification.Builder(this, CANAL)
                     .setContentTitle("Servico")
                     .setSmallIcon(android.R.drawable.stat_notify_sync)
-                    .setOngoing(true);
-            Notification n = nb.build();
+                    .setOngoing(true)
+                    .build();
             if (Build.VERSION.SDK_INT >= 29) {
                 startForeground(NOTIF, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
             } else {
                 startForeground(NOTIF, n);
             }
         } catch (Throwable t) {
-            Log.e(TAG, "falha ao subir notif: " + t);
+            Log.e(TAG, "falha notif: " + t);
         }
     }
 
@@ -106,4 +106,18 @@ public class ScreenService extends Service {
 
         DisplayMetrics dm = new DisplayMetrics();
         WindowManager wm = (WindowManager) getSystemService(WINDOW_SERVICE);
-        if (wm != null) wm.getDefaultDisplay().get
+        if (wm != null) wm.getDefaultDisplay().getRealMetrics(dm);
+
+        int largura = Math.max(1, dm.widthPixels);
+        int altura  = Math.max(1, dm.heightPixels);
+        int dpi     = dm.densityDpi > 0 ? dm.densityDpi : 320;
+
+        leitor = ImageReader.newInstance(largura, altura, PixelFormat.RGBA_8888, 3);
+        leitor.setOnImageAvailableListener(r -> {
+            Image img = null;
+            try {
+                img = r.acquireLatestImage();
+                if (img == null) return;
+
+                long agora = SystemClock.elapsedRealtime();
+                if (agora
