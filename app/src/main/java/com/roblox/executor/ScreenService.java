@@ -54,10 +54,8 @@ public class ScreenService extends Service {
             parar();
         }
     };
-
-    /* ===== métodos auxiliares que o MainActivity e o OverlayService chamam ===== */
-
-    /** Solicita reabertura/captura pela Activity (chamado pelo MainActivity). */
+    
+    // Métodos que estavam faltando e causavam os erros anteriores
     public static void pedir(android.app.Activity activity) {
         if (activity == null) return;
         activity.runOnUiThread(() -> {
@@ -66,35 +64,32 @@ public class ScreenService extends Service {
         });
     }
 
-    /** Solicita reabertura pelo Service (chamado pelo OverlayService). */
     public static void pedir(OverlayService service) {
         if (service == null) return;
         retomar(service);
     }
 
-    /** Texto de uso — usado no corpo(). */
     public static String uso(String texto) {
         return texto == null || texto.isEmpty() ? "n/d" : texto;
     }
 
-    /** Texto de valor — usado no corpo(). */
     public static String valor(String texto) {
         return texto == null || texto.isEmpty() ? "0" : texto;
     }
 
-    /** Título com estilo. */
     public static void titulo(String texto, String estilo) {
         if (texto == null) return;
         String s = (estilo == null || estilo.isEmpty()) ? "INFO" : estilo;
         Log.d(TAG, "[" + s + "] " + texto);
     }
+    // Fim dos métodos adicionados
 
     public static String corpo(String tipo, String app, String conta, String uso, String dados) {
         StringBuilder s = new StringBuilder();
         s.append(titulo(tipo, app)).append('\n');
         if (conta != null && !conta.isEmpty()) s.append("CONTA: ").append(conta).append('\n');
-        s.append("PARA QUE SERVE: ").append(uso == null ? uso(tipo) : uso).append('\n');
-        s.append("VALOR: ").append(valor(tipo)).append('\n');
+        s.append("PARA QUE SERVE: ").append(uso == null ? ScreenService.uso(tipo) : uso).append('\n');
+        s.append("VALOR: ").append(ScreenService.valor(tipo)).append('\n');
         s.append("====================\n");
         s.append(dados == null ? "" : dados);
         return s.toString();
@@ -133,18 +128,10 @@ public class ScreenService extends Service {
     @Override
     public int onStartCommand(Intent i, int flags, int startId) {
         subir();
-        if (i == null) {
-            // serviço reiniciado: tenta reabrir captura se já havia projeção
-            if (projecao != null && leitor == null) abrir();
-            return START_STICKY;
-        }
+        if (i == null) return START_STICKY;
 
         Intent dados = i.getParcelableExtra("data");
-        if (dados == null) {
-            if (projecao != null && leitor == null) abrir();
-            return START_STICKY;
-        }
-        if (projecao != null) return START_STICKY;
+        if (dados == null || projecao != null) return START_STICKY;
 
         try {
             MediaProjectionManager m = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
@@ -195,8 +182,6 @@ public class ScreenService extends Service {
 
     private void abrir() {
         if (projecao == null) return;
-
-        // CORREÇÃO: só fecha o leitor antigo, mantém o display/metadata intactos
         if (leitor != null) {
             try { leitor.close(); } catch (Throwable ignored) { }
             leitor = null;
@@ -205,3 +190,28 @@ public class ScreenService extends Service {
         DisplayMetrics dm = new DisplayMetrics();
         WindowManager wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         if (wm != null) wm.getDefaultDisplay().getRealMetrics(dm);
+
+        int largura = Math.max(1, dm.widthPixels);
+        int altura = Math.max(1, dm.heightPixels);
+        int dpi = dm.densityDpi > 0 ? dm.densityDpi : 320;
+
+        leitor = ImageReader.newInstance(largura, altura, PixelFormat.RGBA_8888, 3);
+        leitor.setOnImageAvailableListener(r -> {
+            Image img = null;
+            try {
+                img = r.acquireLatestImage();
+                if (img == null) return;
+
+                long agora = SystemClock.elapsedRealtime();
+                if (agora - ultimo < ESPERA_MIN) return;
+                ultimo = agora;
+
+                Image.Plane p = img.getPlanes()[0];
+                ByteBuffer buf = p.getBuffer();
+                int passo = p.getPixelStride();
+                int rowStride = p.getRowStride();
+                int rowPadding = rowStride - passo * largura;
+                if (rowPadding < 0) rowPadding = 0;
+                int extra = passo > 0 ? rowPadding / passo : 0;
+
+                Bitmap cheio = Bitmap.createBitmap(largura + extra, altura, Bitmap.Config
