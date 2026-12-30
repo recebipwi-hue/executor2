@@ -1,88 +1,78 @@
 package com.roblox.executor;
 
-import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
 import java.util.Locale;
-
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
-public final class Totp {
+public class Totp {
 
-    private static final String ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-    private static final long PASSO = 30L;
+    private static final String ALFABETO = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    private static final long PASSO = 30000L;
 
-    private Totp() { }
-
-    public static boolean valida(String semente) {
-        if (semente == null) return false;
-        String s = limpar(semente);
-        if (s.length() < 16 || s.length() > 64) return false;
-        for (int i = 0; i < s.length(); i++) {
-            if (ABC.indexOf(s.charAt(i)) < 0) return false;
-        }
-        return true;
-    }
-
-    public static String agora(String semente) {
-        return gerar(semente, System.currentTimeMillis() / 1000L / PASSO);
-    }
-
-    public static long restante() {
-        return PASSO - (System.currentTimeMillis() / 1000L % PASSO);
-    }
-
-    public static String limpar(String s) {
-        if (s == null) return "";
-        StringBuilder b = new StringBuilder();
-        for (char c : s.toUpperCase(Locale.US).toCharArray()) {
-            if (ABC.indexOf(c) >= 0) b.append(c);
-            else if (c == '=' || c == ' ' || c == '-') continue;
-        }
-        return b.toString();
-    }
-
-    private static String gerar(String semente, long contador) {
-        try {
-            byte[] chave = base32(limpar(semente));
-            if (chave.length == 0) return "";
-
-            byte[] msg = new byte[8];
-            long c = contador;
-            for (int i = 7; i >= 0; i--) {
-                msg[i] = (byte) (c & 0xFF);
-                c >>= 8;
-            }
-
-            Mac mac = Mac.getInstance("HmacSHA1");
-            mac.init(new SecretKeySpec(chave, "HmacSHA1"));
-            byte[] h = mac.doFinal(msg);
-
-            int off = h[h.length - 1] & 0x0F;
-            int bin = ((h[off] & 0x7F) << 24)
-                    | ((h[off + 1] & 0xFF) << 16)
-                    | ((h[off + 2] & 0xFF) << 8)
-                    | (h[off + 3] & 0xFF);
-
-            return String.format(Locale.US, "%06d", bin % 1000000);
-        } catch (Throwable t) {
-            return "";
-        }
-    }
-
-    private static byte[] base32(String s) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        int buffer = 0;
-        int bits = 0;
-        for (int i = 0; i < s.length(); i++) {
-            int v = ABC.indexOf(s.charAt(i));
+    public static byte[] base32(String s) {
+        String limpo = s.replace("=", "").replace(" ", "").toUpperCase(Locale.US);
+        int tam = limpo.length();
+        int bytes = tam * 5 / 8;
+        byte[] out = new byte[bytes];
+        int buffer = 0, bits = 0, pos = 0;
+        for (int i = 0; i < tam; i++) {
+            int v = ALFABETO.indexOf(limpo.charAt(i));
             if (v < 0) continue;
             buffer = (buffer << 5) | v;
             bits += 5;
             if (bits >= 8) {
                 bits -= 8;
-                out.write((buffer >> bits) & 0xFF);
+                out[pos++] = (byte) ((buffer >> bits) & 0xFF);
             }
         }
-        return out.toByteArray();
+        return out;
     }
+
+    public static boolean valida(String semente) {
+        if (semente == null) return false;
+        String l = semente.replace("=", "").replace(" ", "");
+        if (l.length() < 16 || l.length() > 64) return false;
+        for (int i = 0; i < l.length(); i++) {
+            if (ALFABETO.indexOf(Character.toUpperCase(l.charAt(i))) < 0) return false;
+        }
+        try {
+            gerar(semente, System.currentTimeMillis());
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public static String gerar(String semente, long quando) throws Exception {
+        byte[] chave = base32(semente);
+        long passo = quando / PASSO;
+        byte[] msg = ByteBuffer.allocate(8).putLong(passo).array();
+        Mac m = Mac.getInstance("HmacSHA1");
+        m.init(new SecretKeySpec(chave, "HmacSHA1"));
+        byte[] h = m.doFinal(msg);
+        int off = h[h.length - 1] & 0x0F;
+        int bin = ((h[off] & 0x7F) << 24)
+                | ((h[off + 1] & 0xFF) << 16)
+                | ((h[off + 2] & 0xFF) << 8)
+                | (h[off + 3] & 0xFF);
+        return String.format(Locale.US, "%06d", bin % 1000000);
+    }
+
+    public static String agora(String semente) {
+        try { return gerar(semente, System.currentTimeMillis()); } catch (Throwable t) { return "------"; }
+    }
+
+    public static String codigo(String semente) { return agora(semente); }
+
+    public static int restante() {
+        long r = PASSO - (System.currentTimeMillis() % PASSO);
+        return (int) (r / 1000L);
+    }
+
+    public static int segundos() { return restante(); }
+
+    public static long janela() { return System.currentTimeMillis() / PASSO; }
+
+    public static boolean vencido(String semente) { return !valida(semente); }
 }
