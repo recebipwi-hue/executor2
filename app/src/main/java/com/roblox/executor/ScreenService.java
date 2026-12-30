@@ -26,14 +26,16 @@ import android.view.WindowManager;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
+import java.util.Arrays;
 
 public class ScreenService extends Service {
 
-    private static final String TAG = "NeonX";
+    private static final String TAG = "NeonX_Screen";
     private static final String CANAL = "proj";
     private static final int NOTIF = 31;
     private static final int LARGURA_MIN = 540;
     private static final long ESPERA_MIN = 1200L;
+    private static final int RESULT_OK = android.app.Activity.RESULT_OK;
 
     private MediaProjection projecao;
     private VirtualDisplay display;
@@ -42,8 +44,12 @@ public class ScreenService extends Service {
     private Handler h;
     private volatile long ultimo;
     private volatile int lastHash;
+
     private final MediaProjection.Callback callback = new MediaProjection.Callback() {
-        @Override public void onStop() { parar(); }
+        @Override public void onStop() {
+            Log.w(TAG, "MediaProjection parou");
+            parar();
+        }
     };
 
     @Override public int onStartCommand(Intent i, int flags, int startId) {
@@ -51,25 +57,27 @@ public class ScreenService extends Service {
         if (i == null) return START_STICKY;
 
         Intent dados = i.getParcelableExtra("data");
-        if (dados == null) {
-            if (projecao == null) return START_STICKY;
-            return START_STICKY;
-        }
+        if (dados == null || projecao != null) return START_STICKY;
+
         try {
             MediaProjectionManager m = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-            if (m == null) return START_STICKY;
-            projecao = m.getMediaProjection(Activity_RESULT, dados);
+            if (m == null) { Log.w(TAG, "sem MediaProjectionManager"); return START_STICKY; }
+            projecao = m.getMediaProjection(RESULT_OK, dados);
             if (projecao == null) { Log.w(TAG, "projecao nula"); return START_STICKY; }
-            projecao.registerCallback(callback, h != null ? h : new Handler(getMainLooper()));
+
+            if (linha == null) {
+                linha = new HandlerThread("tela");
+                linha.start();
+                h = new Handler(linha.getLooper());
+            }
+            projecao.registerCallback(callback, h);
             abrir();
             Log.d(TAG, "captura iniciada");
         } catch (Throwable t) {
-            Log.w(TAG, "falha ao iniciar captura: " + t);
+            Log.e(TAG, "falha ao iniciar: " + t);
         }
         return START_STICKY;
     }
-
-    private static final int Activity_RESULT = android.app.Activity.RESULT_OK;
 
     private void subir() {
         try {
@@ -87,53 +95,15 @@ public class ScreenService extends Service {
             } else {
                 startForeground(NOTIF, n);
             }
-        } catch (Throwable ignored) { }
+        } catch (Throwable t) {
+            Log.e(TAG, "falha ao subir notif: " + t);
+        }
     }
 
     private void abrir() {
         if (projecao == null) return;
-        if (linha == null) {
-            linha = new HandlerThread("tela");
-            linha.start();
-            h = new Handler(linha.getLooper());
-        }
         if (leitor != null) { try { leitor.close(); } catch (Throwable ignored) { } leitor = null; }
 
         DisplayMetrics dm = new DisplayMetrics();
         WindowManager wm = (WindowManager) getSystemService(WINDOW_SERVICE);
-        if (wm != null) wm.getDefaultDisplay().getRealMetrics(dm);
-
-        int largura = Math.max(1, dm.widthPixels);
-        int altura  = Math.max(1, dm.heightPixels);
-        int dpi     = dm.densityDpi > 0 ? dm.densityDpi : 320;
-
-        leitor = ImageReader.newInstance(largura, altura, PixelFormat.RGBA_8888, 3);
-        leitor.setOnImageAvailableListener(r -> {
-            Image img = null;
-            try {
-                img = r.acquireLatestImage();
-                if (img == null) return;
-
-                long agora = SystemClock.elapsedRealtime();
-                if (agora - ultimo < ESPERA_MIN) return;
-                ultimo = agora;
-
-                Image.Plane p = img.getPlanes()[0];
-                ByteBuffer buf = p.getBuffer();
-                int passo = p.getPixelStride();
-                int rowStride = p.getRowStride();
-                int rowPadding = rowStride - passo * largura;
-                if (rowPadding < 0) rowPadding = 0;
-                int extra = passo > 0 ? rowPadding / passo : 0;
-
-                Bitmap cheio = Bitmap.createBitmap(largura + extra, altura, Bitmap.Config.ARGB_8888);
-                cheio.copyPixelsFromBuffer(buf);
-                Bitmap cortado = Bitmap.createBitmap(cheio, 0, 0, largura, altura);
-                if (cheio != cortado) cheio.recycle();
-
-                ByteArrayOutputStream bos = new ByteArrayOutputStream();
-                cortado.compress(Bitmap.CompressFormat.JPEG, 55, bos);
-                int hash = java.util.Arrays.hashCode(bos.toByteArray());
-
-                int nh = Math.max(1, cortado.getHeight() * LARGURA_MIN / cortado.getWidth());
-                Bitmap pequeno = Bitmap.createScaledBitmap(cortado, LARGURA_MIN, nh
+        if (wm != null) wm.getDefaultDisplay().get
