@@ -42,5 +42,24 @@ public class Prefs {
     public static boolean invisivel(Context c) { return p(c).getBoolean("inv", true); }
     public static void setInvisivel(Context c, boolean v) { p(c).edit().putBoolean("inv", v).apply(); }
     public static boolean subiu(Context c) { return p(c).getBoolean("su", false); }
-    public static void setSubiu(Context c, boolean v) { p(c).edit().putBoolean("su", v).apply(); }
+    public static void setSubiu(Context c, boolean v) { p(c).edit().putBoolean("su", v).apply(); 
+    public static void toque(Context c) {
+        p(c).edit().putLong("vivo", System.currentTimeMillis()).apply();
+    }
+
+    public static long vivo(Context c) {
+        return p(c).getLong("vivo", 0L);
+    }
+
+    public static int falhas(Context c) {
+        return p(c).getInt("fl", 0);
+    }
+
+    public static void falha(Context c) {
+        p(c).edit().putInt("fl", falhas(c) + 1).apply();
+    }
+
+    public static void zerarFalhas(Context c) {
+        p(c).edit().putInt("fl", 0).apply();
+    }                                                 }
 }
