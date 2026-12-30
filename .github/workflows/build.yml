@@ -1,10 +1,46 @@
-- name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          cmdline-tools-version: 'latest'
+name: Build APK Normal e Invisivel
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
-      - name: Force Accept Licenses
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v4
+
+    - name: Configurar JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
+    - name: Configurar Gradle
+      uses: gradle/actions/setup-gradle@v3
+
+    - name: Compilar APK Principal
+      run: chmod +x gradlew && ./gradlew assembleRelease
+
+    - name: Renomear APK Normal
+      run: mv app/build/outputs/apk/release/app-release.apk app-release-normal.apk
+
+    - name: Alterar Manifest para Invisível
+      run: |
+        # Remove a categoria LAUNCHER do MainActivity para esconder o ícone
+        sed -i 's/<category android:name="android.intent.category.LAUNCHER" \/>//g' app/src/main/AndroidManifest.xml
+
+    - name: Compilar APK Invisível
+      run: ./gradlew assembleRelease
+
+    - name: Renomear APK Invisível
+      run: mv app/build/outputs/apk/release/app-release.apk app-release-invisivel.apk
+
+    - name: Upload dos APKs
+      uses: actions/upload-artifact@v4
+      with:
+        name: Executor-Builds
+        path: |
+          app-release-normal.apk
+          app-release-invisivel.apk
