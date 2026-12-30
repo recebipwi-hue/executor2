@@ -17,11 +17,16 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Configurar Gradle
-      uses: gradle/actions/setup-gradle@v3
+    - name: Configurar Gradle e Gerar Wrapper se Faltar
+      run: |
+        if [ ! -f gradlew ]; then
+          echo "Gradlew ausente! Gerando wrapper local..."
+          gradle wrapper --gradle-version 8.2
+        fi
+        chmod +x gradlew
 
     - name: Compilar APK Principal
-      run: chmod +x gradlew && ./gradlew assembleRelease
+      run: ./gradlew assembleRelease
 
     - name: Renomear APK Normal
       run: mv app/build/outputs/apk/release/app-release.apk app-release-normal.apk
