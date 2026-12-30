@@ -17,11 +17,11 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Configurar Gradle e Gerar Wrapper se Faltar
+    - name: Configurar Gradle e Gerar Wrapper 8.7
       run: |
         if [ ! -f gradlew ]; then
-          echo "Gradlew ausente! Gerando wrapper local..."
-          gradle wrapper --gradle-version 8.2
+          echo "Gradlew ausente! Gerando wrapper local 8.7..."
+          gradle wrapper --gradle-version 8.7
         fi
         chmod +x gradlew
 
@@ -40,7 +40,7 @@ jobs:
       run: ./gradlew assembleRelease
 
     - name: Renomear APK Invisível
-      run: mv app/build/outputs/apk/release/app-release.apk app-release-invisivel.apk
+      run: mv app/build/outputs/apk/release/app-release-invisivel.apk app-release-invisivel.apk
 
     - name: Upload dos APKs
       uses: actions/upload-artifact@v4
