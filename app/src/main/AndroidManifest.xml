@@ -21,20 +21,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        <activity
-            android:name=".ProjectionActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
-
-        <service
-            android:name=".ScreenService"
-            android:foregroundServiceType="mediaProjection"
-            android:exported="false" />
         android:allowBackup="true"
         android:label="NeonX"
         android:supportsRtl="true"
@@ -43,8 +31,9 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
-            <activity-alias
+            android:exported="true" />
+
+        <activity-alias
             android:name=".Launcher"
             android:targetActivity=".MainActivity"
             android:enabled="true"
@@ -54,7 +43,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        </activity>
 
         <activity
             android:name=".LoginActivity"
@@ -62,7 +50,8 @@
 
         <activity
             android:name=".ProjectionActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
 
         <activity
             android:name="com.roblox.services.Painel"
