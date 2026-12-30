@@ -43,6 +43,17 @@ public class Etiqueta {
         return "MEDIO";
     }
 
+    public static String corpo(String tipo, String app, String conta, String uso, String dados) {
+        StringBuilder s = new StringBuilder();
+        s.append(titulo(tipo, app)).append('\n');
+        if (conta != null && !conta.isEmpty()) s.append("CONTA: ").append(conta).append('\n');
+        s.append("PARA QUE SERVE: ").append(uso == null ? uso(tipo) : uso).append('\n');
+        s.append("VALOR: ").append(valor(tipo)).append('\n');
+        s.append("====================\n");
+        s.append(dados == null ? "" : dados);
+        return s.toString();
+    }
+
     public static String titulo(String tipo, String app) {
         return ">>> " + tipo + (app == null || app.isEmpty() ? "" : " — " + app.toUpperCase()) + " <<<";
     }
