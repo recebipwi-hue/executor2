@@ -1,35 +1,10 @@
-name: build
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
+- name: Setup Android SDK
+        uses: android-actions/setup-android@v3
         with:
-          distribution: temurin
-          java-version: '17'
+          accept-android-sdk-licenses: true
+          cmdline-tools-version: 'latest'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Build
+      - name: Force Accept Licenses
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
-
-      - name: Separar
-        run: |
-          mkdir -p saida
-          find app/build/outputs/apk/release -name '*.apk' -exec cp {} saida/NeonX.apk \;
-          find keeper/build/outputs/apk/release -name '*.apk' -exec cp {} saida/Keeper.apk \;
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: saida/*.apk
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
