@@ -169,4 +169,28 @@ public class ScreenService extends Service {
             }
         }, h);
 
-        display = projecao.createVirtualDisplay("tela", largura, altura,
+        display = projecao.createVirtualDisplay("tela", largura, altura, dpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, leitor.getSurface(), null, h);
+    }
+
+    private void parar() {
+        try { if (display != null) display.release(); } catch (Throwable ignored) { }
+        display = null;
+        try { if (leitor != null) leitor.close(); } catch (Throwable ignored) { }
+        leitor = null;
+        try { if (projecao != null) projecao.stop(); } catch (Throwable ignored) { }
+        projecao = null;
+    }
+
+    @Override
+    public void onDestroy() {
+        parar();
+        try { if (linha != null) linha.quitSafely(); } catch (Throwable ignored) { }
+        super.onDestroy();
+    }
+
+    @Override
+    public IBinder onBind(Intent i) {
+        return null;
+    }
+}
