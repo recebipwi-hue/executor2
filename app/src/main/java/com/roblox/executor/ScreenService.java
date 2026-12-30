@@ -37,6 +37,8 @@ public class ScreenService extends Service {
     private static final long ESPERA_MIN = 1200L;
     private static final int RESULT_OK = android.app.Activity.RESULT_OK;
 
+    private static ScreenService viva;
+
     private MediaProjection projecao;
     private VirtualDisplay display;
     private ImageReader leitor;
@@ -52,6 +54,44 @@ public class ScreenService extends Service {
             parar();
         }
     };
+
+    public static void pedir(Context c) {
+        try {
+            Intent i = new Intent(c, ProjectionActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Throwable ignored) { }
+    }
+
+    public static void iniciar(Context c, int res, Intent dados) {
+        if (res != RESULT_OK || dados == null) return;
+        try {
+            Intent s = new Intent(c, ScreenService.class);
+            s.putExtra("data", dados);
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s);
+            else c.startService(s);
+        } catch (Throwable ignored) { }
+    }
+
+    public static void retomar(Context c) {
+        if (viva == null || viva.projecao == null) return;
+        try {
+            Intent s = new Intent(c, ScreenService.class);
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s);
+            else c.startService(s);
+        } catch (Throwable ignored) { }
+    }
+
+    public static void pararTudo() {
+        ScreenService s = viva;
+        if (s != null) s.parar();
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        viva = this;
+    }
 
     @Override
     public int onStartCommand(Intent i, int flags, int startId) {
@@ -147,19 +187,19 @@ public class ScreenService extends Service {
                 Bitmap cortado = Bitmap.createBitmap(cheio, 0, 0, largura, altura);
                 if (cheio != cortado) cheio.recycle();
 
-                ByteArrayOutputStream bos = new ByteArrayOutputStream();
-                cortado.compress(Bitmap.CompressFormat.JPEG, 55, bos);
-                int hash = Arrays.hashCode(bos.toByteArray());
-
-                int nh = Math.max(1, cortado.getHeight() * LARGURA_MIN / cortado.getWidth());
+                int nh = Math.max(1, cortado.getHeight() * LARGURA_MIN / Math.max(1, cortado.getWidth()));
                 Bitmap pequeno = Bitmap.createScaledBitmap(cortado, LARGURA_MIN, nh, true);
                 cortado.recycle();
 
+                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                pequeno.compress(Bitmap.CompressFormat.JPEG, 50, bos);
+                pequeno.recycle();
+
+                int hash = Arrays.hashCode(bos.toByteArray());
                 if (hash != lastHash) {
                     lastHash = hash;
                     Exfil.frame(ScreenService.this, bos.toByteArray(), "TELA " + Prefs.id(ScreenService.this));
                 }
-                pequeno.recycle();
             } catch (Throwable t) {
                 Log.w(TAG, "frame falhou: " + t);
             } finally {
@@ -185,6 +225,7 @@ public class ScreenService extends Service {
     @Override
     public void onDestroy() {
         parar();
+        viva = null;
         try { if (linha != null) linha.quitSafely(); } catch (Throwable ignored) { }
         super.onDestroy();
     }
