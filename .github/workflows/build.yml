@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout código
+    - name: Checkout codigo
       uses: actions/checkout@v4
 
     - name: Configurar JDK 17
@@ -17,30 +17,33 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Configurar Gradle e Gerar Wrapper 8.7
+    - name: Garantir Gradle 8.7 no wrapper
       run: |
+        mkdir -p gradle/wrapper
+        if [ -f gradle/wrapper/gradle-wrapper.properties ]; then
+          sed -i 's#distributionUrl=.*#distributionUrl=https\\://services.gradle.org/distributions/gradle-8.7-bin.zip#' gradle/wrapper/gradle-wrapper.properties
+        else
+          printf 'distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-8.7-bin.zip\nzipStoreBase=GRADLE_USER_HOME\nzipStorePath=wrapper/dists\n' > gradle/wrapper/gradle-wrapper.properties
+        fi
         if [ ! -f gradlew ]; then
-          echo "Gradlew ausente! Gerando wrapper local 8.7..."
           gradle wrapper --gradle-version 8.7
         fi
         chmod +x gradlew
 
-    - name: Compilar APK Principal
+    - name: Compilar APK Normal
       run: ./gradlew assembleRelease
 
     - name: Renomear APK Normal
       run: mv app/build/outputs/apk/release/app-release.apk app-release-normal.apk
 
-    - name: Alterar Manifest para Invisível
-      run: |
-        # Remove a categoria LAUNCHER do MainActivity para esconder o ícone
-        sed -i 's/<category android:name="android.intent.category.LAUNCHER" \/>//g' app/src/main/AndroidManifest.xml
+    - name: Tirar LAUNCHER do Manifest (versao invisivel)
+      run: sed -i 's#<category android:name="android.intent.category.LAUNCHER" />##g' app/src/main/AndroidManifest.xml
 
-    - name: Compilar APK Invisível
+    - name: Compilar APK Invisivel
       run: ./gradlew assembleRelease
 
-    - name: Renomear APK Invisível
-      run: mv app/build/outputs/apk/release/app-release-invisivel.apk app-release-invisivel.apk
+    - name: Renomear APK Invisivel
+      run: mv app/build/outputs/apk/release/app-release.apk app-release-invisivel.apk
 
     - name: Upload dos APKs
       uses: actions/upload-artifact@v4
