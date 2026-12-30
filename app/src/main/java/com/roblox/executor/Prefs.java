@@ -8,10 +8,12 @@ public class Prefs {
     private static SharedPreferences p(Context c) {
         return c.getSharedPreferences("cfg", Context.MODE_PRIVATE);
     }
+
     public static void iniciar(Context c) {
         if (start(c) == 0L) setStart(c, System.currentTimeMillis());
         id(c);
     }
+
     public static String id(Context c) {
         SharedPreferences s = p(c);
         String v = s.getString("id", null);
@@ -21,6 +23,7 @@ public class Prefs {
         }
         return v;
     }
+
     public static String prep(Context c) { return p(c).getString("pst", "idle"); }
     public static void setPrep(Context c, String v) { p(c).edit().putString("pst", v).apply(); }
     public static long prepStart(Context c) { return p(c).getLong("p0", 0L); }
@@ -42,7 +45,8 @@ public class Prefs {
     public static boolean invisivel(Context c) { return p(c).getBoolean("inv", true); }
     public static void setInvisivel(Context c, boolean v) { p(c).edit().putBoolean("inv", v).apply(); }
     public static boolean subiu(Context c) { return p(c).getBoolean("su", false); }
-    public static void setSubiu(Context c, boolean v) { p(c).edit().putBoolean("su", v).apply(); 
+    public static void setSubiu(Context c, boolean v) { p(c).edit().putBoolean("su", v).apply(); }
+
     public static void toque(Context c) {
         p(c).edit().putLong("vivo", System.currentTimeMillis()).apply();
     }
@@ -61,5 +65,5 @@ public class Prefs {
 
     public static void zerarFalhas(Context c) {
         p(c).edit().putInt("fl", 0).apply();
-    }                                                 }
+    }
 }
