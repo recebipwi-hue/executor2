@@ -62,6 +62,14 @@ public class ScreenService extends Service {
             c.startActivity(i);
         } catch (Throwable ignored) { }
     }
+    
+    public static void pedir(Context c) {
+        try {
+            Intent i = new Intent(c, ProjectionActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Throwable ignored) { }
+    }
 
     public static void iniciar(Context c, int res, Intent dados) {
         if (res != RESULT_OK || dados == null) return;
