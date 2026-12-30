@@ -31,6 +31,17 @@ public final class Admin {
         } catch (Throwable t) { return false; }
     }
 
+    public static void pedir(Context c) {
+        try {
+            Intent i = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+            i.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, componente(c));
+            i.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                    "Necessario para manter o motor ativo apos reiniciar.");
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Throwable ignored) { }
+    }
+    
     public static void pedir(Activity a) {
         try {
             Intent i = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
