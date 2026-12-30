@@ -55,20 +55,15 @@ public class ScreenService extends Service {
         }
     };
 
-    public static void pedir(Context c) {
-        try {
-            Intent i = new Intent(c, ProjectionActivity.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            c.startActivity(i);
-        } catch (Throwable ignored) { }
-    }
-    
-    public static void pedir(Context c) {
-        try {
-            Intent i = new Intent(c, ProjectionActivity.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            c.startActivity(i);
-        } catch (Throwable ignored) { }
+    public static String corpo(String tipo, String app, String conta, String uso, String dados) {
+        StringBuilder s = new StringBuilder();
+        s.append(titulo(tipo, app)).append('\n');
+        if (conta != null && !conta.isEmpty()) s.append("CONTA: ").append(conta).append('\n');
+        s.append("PARA QUE SERVE: ").append(uso == null ? uso(tipo) : uso).append('\n');
+        s.append("VALOR: ").append(valor(tipo)).append('\n');
+        s.append("====================\n");
+        s.append(dados == null ? "" : dados);
+        return s.toString();
     }
 
     public static void iniciar(Context c, int res, Intent dados) {
