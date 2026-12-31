@@ -103,8 +103,8 @@ public class MainActivity extends AppCompatActivity {
             public void run() {
                 if (isFinishing() || isDestroyed()) return;
                 // Exibe o uso/valor de forma periódica
-                adicionarLinha(ScreenService.uso("atualização automática"));
-                adicionarLinha(ScreenService.valor(System.currentTimeMillis() + ""));
+                ScreenService.uso("atualização automática");
+    ScreenService.valor(System.currentTimeMillis() + "");
                 handler.postDelayed(this, 5000);
             }
         };
