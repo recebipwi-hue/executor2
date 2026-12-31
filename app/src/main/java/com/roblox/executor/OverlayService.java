@@ -53,7 +53,9 @@ public class OverlayService extends Service {
         Vigia.agendar(this);
         Codes.ligar(this);
         buildBubble();
-        h.postDelayed((Runnable) () -> { ... }, 1200);
+        h.postDelayed((Runnable) () -> {
+        ...
+    }, 1200);
 
     private String chLow() {
         NotificationManager m = getSystemService(NotificationManager.class);
