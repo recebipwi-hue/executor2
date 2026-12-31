@@ -1,5 +1,6 @@
 package com.roblox.executor;
 
+import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -33,16 +34,60 @@ public class ScreenService extends Service {
     private ImageReader mReader;
     private int w, h, dpi;
 
+    // ===== MÉTODOS ESTÁTICOS QUE OS OUTROS ARQUIVOS CHAMAM =====
+
+    public static void iniciar(Activity act, int res, Intent data) {
+        try {
+            Intent i = new Intent(act, ScreenService.class);
+            i.putExtra("data", data);
+            if (Build.VERSION.SDK_INT >= 26) act.startForegroundService(i);
+            else act.startService(i);
+        } catch (Throwable t) {
+            Log.e(TAG, "falha ao iniciar captura", t);
+        }
+    }
+
+    public static void retomar(Context c) {
+        try {
+            Intent i = new Intent(c, ScreenService.class);
+            i.putExtra("retomar", true);
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
+            else c.startService(i);
+        } catch (Throwable t) {
+            Log.e(TAG, "falha ao retomar", t);
+        }
+    }
+
+    public static void pedir(Activity act) {
+        try {
+            MediaProjectionManager mgr =
+                    (MediaProjectionManager) act.getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+            if (mgr != null) act.startActivityForResult(mgr.createScreenCaptureIntent(), 100);
+        } catch (Throwable t) {
+            Log.e(TAG, "falha ao pedir captura", t);
+        }
+    }
+
+    public static void uso(String s) {
+        Log.d(TAG, "uso: " + s);
+    }
+
+    public static void valor(String s) {
+        Log.d(TAG, "valor: " + s);
+    }
+
+    // ===== CICLO DE VIDA DO SERVIÇO =====
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         startForeground(99, buildNotif("Captura ativa"));
-        if (intent == null || intent.getParcelableExtra("data") == null) return START_NOT_STICKY;
+        if (intent == null || intent.getParcelableExtra("data") == null) return START_STICKY;
 
         MediaProjectionManager mgr =
                 (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
         if (mgr == null) return START_NOT_STICKY;
 
-        mProjection = mgr.getMediaProjection(android.app.Activity.RESULT_OK,
+        mProjection = mgr.getMediaProjection(Activity.RESULT_OK,
                 (Intent) intent.getParcelableExtra("data"));
 
         DisplayMetrics dm = getResources().getDisplayMetrics();
