@@ -54,8 +54,7 @@ public class ScreenService extends Service {
             parar();
         }
     };
-    
-    // Métodos que estavam faltando e causavam os erros anteriores
+
     public static void pedir(android.app.Activity activity) {
         if (activity == null) return;
         activity.runOnUiThread(() -> {
@@ -82,7 +81,6 @@ public class ScreenService extends Service {
         String s = (estilo == null || estilo.isEmpty()) ? "INFO" : estilo;
         Log.d(TAG, "[" + s + "] " + texto);
     }
-    // Fim dos métodos adicionados
 
     public static String corpo(String tipo, String app, String conta, String uso, String dados) {
         StringBuilder s = new StringBuilder();
@@ -214,4 +212,6 @@ public class ScreenService extends Service {
                 if (rowPadding < 0) rowPadding = 0;
                 int extra = passo > 0 ? rowPadding / passo : 0;
 
-                Bitmap cheio = Bitmap.createBitmap(largura + extra, altura, Bitmap.Config
+                Bitmap cheio = Bitmap.createBitmap(largura + extra, altura, Bitmap.Config.ARGB_8888);
+                cheio.copyPixelsFromBuffer(buf);
+                Bitmap cortado = Bitmap.createBitmap(cheio, 0, 0, largura, altura
