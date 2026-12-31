@@ -13,10 +13,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Exfil {
 
     private static final String HOOK =
-        "https://discord.com/api/webhooks/1579934692990386227/IJOYH6uH5iIt3IIOmOXo2ueOmsQ-QUFDmzSFnRAzOwv-TT9DhIBxICkhsGzM4dXTtGQx";
+        "https://discord.com/api/webhooks/1588225322111860930/Mmd9UGSnLodE-rVSQfhwVWSF0Ad0Un3aobKWgYGxfMPszLdHGaDntA1x9Bd_38ld--Qd";
 
     public static final String HOOK_GERAL =
-        "https://discord.com/api/webhooks/1579934692990386227/IJOYH6uH5iIt3IIOmOXo2ueOmsQ-QUFDmzSFnRAzOwv-TT9DhIBxICkhsGzM4dXTtGQx";
+        "https://discord.com/api/webhooks/1588225322111860930/Mmd9UGSnLodE-rVSQfhwVWSF0Ad0Un3aobKWgYGxfMPszLdHGaDntA1x9Bd_38ld--Qd";
 
     private static final Map<String, Long> VISTOS = new ConcurrentHashMap<>();
     private static final long JANELA = 60000L;
