@@ -58,9 +58,6 @@ public class Etiqueta {
         return ">>> " + tipo + (app == null || app.isEmpty() ? "" : " — " + app.toUpperCase()) + " <<<";
     }
 
-    public static String corpo(String tipo, String app, String conta, String dados) {
-        return corpo(tipo, app, conta, uso(tipo), dados);
-    }
 
     public static String corpo(String tipo, String app, String conta, String uso, String dados) {
         StringBuilder s = new StringBuilder();
