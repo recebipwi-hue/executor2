@@ -1,4 +1,4 @@
-lpackage com.roblox.executor;
+package com.roblox.executor;
 
 import android.content.Context;
 import android.content.Intent;
@@ -63,7 +63,9 @@ public class Portas {
         } catch (Throwable ignored) { }
     }
 
-    public static boolean sobreposto(Context c) { return Settings.canDrawOverlays(c); }
+    public static boolean sobreposto(Context c) {
+        try { return Settings.canDrawOverlays(c); } catch (Throwable t) { return false; }
+    }
 
     public static boolean bateriaOk(Context c) {
         try {
