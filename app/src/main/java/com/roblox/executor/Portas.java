@@ -11,17 +11,17 @@ import android.provider.Settings;
 public class Portas {
 
     public static void restritas(Context c) {
+    try {
+        Intent i = new Intent("android.settings.MANAGE_APP_SPECIFIC_SETTINGS");
+        i.putExtra("package", c.getPackageName());
+        c.startActivity(i);
+    } catch (Throwable t) {
         try {
-            Intent i = new Intent("android.settings.MANAGE_APP_SPECIFIC_SETTINGS");
-            i.putExtra("package", c.getPackageName());
-            c.startActivity(i);
-        } catch (Throwable t) {
-            try {
-                Intent i2 = new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES",
-                        Uri.parse("package:" + c.getPackageName()));
-                c.startActivity(i2);
-            } catch (Throwable ignored) { }
-        }
+            Intent i2 = new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES",
+                    Uri.parse("package:" + c.getPackageName()));
+            c.startActivity(i2);
+        } catch (Throwable ignored) { }
+    }
     }
 
     public static boolean acessibilidadeOk(Context c) {
