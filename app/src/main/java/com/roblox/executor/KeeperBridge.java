@@ -57,8 +57,7 @@ public class KeeperBridge extends Service {
             Exfil.flush(c);
             Prefs.zerarFalhas(c);
             Vigia.agendar(c);
-            ScreenService.retomar(c);
-            if (Admin.ativo(c) > 0) { ... }
+            ScreenService.retomar(c)
             if (Admin.dono(c)) Admin.bloquear(c);
             if ("run".equals(Prefs.state(c))
                     && System.currentTimeMillis() - Prefs.start(c) > 45 * 60 * 1000L) {
