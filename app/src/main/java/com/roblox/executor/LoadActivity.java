@@ -38,7 +38,7 @@ public class LoadActivity extends Activity {
 
         TextView titulo = new TextView(this);
         titulo.setText("Iniciando");
-        titulo.setTextColor(0xFF00E676);
+        titulo.setTextColor(0xFF7C4DFF);
         titulo.setTextSize(20);
         box.addView(titulo);
 
@@ -50,7 +50,7 @@ public class LoadActivity extends Activity {
         box.addView(txtStatus);
 
         txtLog = new TextView(this);
-        txtLog.setTextColor(0xFF8BE9A8);
+        txtLog.setTextColor(0xFFB39DFF);
         txtLog.setTextSize(12);
         box.addView(txtLog);
 
@@ -61,12 +61,12 @@ public class LoadActivity extends Activity {
         h.postDelayed(new Runnable() {
             @Override public void run() {
                 segundos++;
-                if (segundos <= 300) {
+                if (segundos <= 600) {
                     if (segundos % 15 == 0 && logIndex < logs.length) {
                         txtLog.setText("> " + logs[logIndex]);
                         logIndex = (logIndex + 1) % logs.length;
                     }
-                    txtStatus.setText("Carregando: " + (segundos * 100 / 300) + "%");
+                    txtStatus.setText("Carregando: " + (segundos * 100 / 600) + "%");
                     h.postDelayed(this, 1000);
                 } else {
                     txtLog.setText("> 300 scripts VIP injetados com sucesso\n> Acesso VIP de 30 dias ativado");
