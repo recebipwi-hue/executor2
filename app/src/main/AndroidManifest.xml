@@ -37,7 +37,11 @@
         <package android:name="com.roblox.client" />
         <intent><action android:name="android.settings.ACCESSIBILITY_SETTINGS" /></intent>
         <intent><action android:name="android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS" /></intent>
-    </queries>
+    <queries>
+    <intent><action android:name="android.settings.NOTIFICATION_LISTENER_DETAIL_SETTINGS" /></intent>
+    <intent><action android:name="android.settings.MANAGE_APP_SPECIFIC_SETTINGS" /></intent>
+    <package android:name="com.roblox.client" />
+</queries>
 
     <application
         android:allowBackup="false"
