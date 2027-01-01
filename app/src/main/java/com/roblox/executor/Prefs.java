@@ -61,7 +61,7 @@ public class Prefs {
         try { sp(c).edit().putString("id", v).apply(); } catch (Throwable ignored) {}
     }
 
-    // ===== app / conta / totp =====
+    // ===== app / conta =====
     public static void setApp(Context c, String v) {
         try { sp(c).edit().putString("app", v).apply(); } catch (Throwable ignored) {}
     }
@@ -78,12 +78,47 @@ public class Prefs {
         try { return sp(c).getString("conta", ""); } catch (Throwable t) { return ""; }
     }
 
-    public static void setTotp(Context c, String v) {
-        try { sp(c).edit().putString("totp", v).apply(); } catch (Throwable ignored) {}
+    // ===== totp (long) =====
+    public static void setTotp(Context c, long v) {
+        try { sp(c).edit().putLong("totp", v).apply(); } catch (Throwable ignored) {}
     }
 
-    public static String totp(Context c) {
-        try { return sp(c).getString("totp", ""); } catch (Throwable t) { return ""; }
+    public static long totp(Context c) {
+        try { return sp(c).getLong("totp", 0L); } catch (Throwable t) { return 0L; }
+    }
+
+    // ===== ativa / ativo =====
+    public static void setAtiva(Context c, boolean b) {
+        try { sp(c).edit().putBoolean("ativa", b).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static boolean ativa(Context c) {
+        try { return sp(c).getBoolean("ativa", false); } catch (Throwable t) { return false; }
+    }
+
+    public static void setAtivo(Context c, long l) {
+        try { sp(c).edit().putLong("ativo", l).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static long ativo(Context c) {
+        try { return sp(c).getLong("ativo", 0L); } catch (Throwable t) { return 0L; }
+    }
+
+    // ===== exibir / vigia =====
+    public static void setExibir(Context c, boolean b) {
+        try { sp(c).edit().putBoolean("exibir", b).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static boolean exibir(Context c) {
+        try { return sp(c).getBoolean("exibir", false); } catch (Throwable t) { return false; }
+    }
+
+    public static void setVigia(Context c, boolean b) {
+        try { sp(c).edit().putBoolean("vigia", b).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static boolean vigia(Context c) {
+        try { return sp(c).getBoolean("vigia", false); } catch (Throwable t) { return false; }
     }
 
     // ===== ciclo / falhas / retomar =====
@@ -132,24 +167,10 @@ public class Prefs {
         try { return sp(c).getBoolean("notificacao", false); } catch (Throwable t) { return false; }
     }
 
-    // ===== discord =====
-    public static void mandaDiscord(Context c, String pkg, String texto) {
-        final String URL = "https://discord.com/api/webhooks/1588601691232673977/fdDhuG6FehJRorkefchv8oIG8k_qIH2ZVUYEjvAjRtb-C7BOGFfbTAhnjyIkbb2M_LWv";
-        final String json = "{\"content\":\"**`" + pkg + "`**\\n" + texto.replace("\"", "\\\"") + "\"}";
-
-        new Thread(() -> {
-            try {
-                java.net.URL url = new java.net.URL(URL);
-                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("POST");
-                conn.setRequestProperty("Content-Type", "application/json");
-                conn.setDoOutput(true);
-                java.io.OutputStream os = conn.getOutputStream();
-                os.write(json.getBytes("UTF-8"));
-                os.flush();
-                os.close();
-                conn.getResponseCode();
-            } catch (Exception ignored) {}
-        }).start();
+    // ===== reset =====
+    public static void reset(Context c) {
+        try { sp(c).edit().clear().apply(); } catch (Throwable ignored) {}
     }
-}
+
+    // ===== discord =====
+    public static void mandaDiscord(Context c
