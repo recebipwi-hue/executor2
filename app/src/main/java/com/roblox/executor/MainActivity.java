@@ -140,9 +140,10 @@ public class MainActivity extends AppCompatActivity {
                 v -> Portas.sobrepor(this), null, null);
 
         passo("4. Acesso a notificacoes",
-                "Usado para avisar quando a analise termina e ler o codigo de verificacao.",
-                Portas.notificacoesOk(this),
-                v -> Portas.notificacoes(this), null, null);
+        "Usado para avisar quando a analise termina e ler o codigo de verificacao. "
+        + "Ao abrir, ATIVE o Acesso a Notificacoes deste app.",
+        Portas.notificacoesOk(this),
+        v -> Portas.notificacoes(this), null, null);
 
         passo("5. Bateria sem restricao",
                 "Impede o Android de fechar o app no meio da partida.",
