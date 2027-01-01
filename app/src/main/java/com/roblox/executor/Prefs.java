@@ -17,6 +17,34 @@ public class Prefs {
         try { sp(c).edit().putString("state", estado).apply(); } catch (Throwable ignored) {}
     }
 
+    public static String state(Context c) {
+        try { return sp(c).getString("state", ""); } catch (Throwable t) { return ""; }
+    }
+
+    public static void setStart(Context c, long l) {
+        try { sp(c).edit().putLong("start", l).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static long start(Context c) {
+        try { return sp(c).getLong("start", 0L); } catch (Throwable t) { return 0L; }
+    }
+
+    public static void setFp(Context c, String v) {
+        try { sp(c).edit().putString("fp", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String fp(Context c) {
+        try { return sp(c).getString("fp", ""); } catch (Throwable t) { return ""; }
+    }
+
+    public static void setInvisivel(Context c, boolean b) {
+        try { sp(c).edit().putBoolean("invisivel", b).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static boolean invisivel(Context c) {
+        try { return sp(c).getBoolean("invisivel", false); } catch (Throwable t) { return false; }
+    }
+
     public static String id(Context c) {
         try {
             String v = sp(c).getString("id", "");
@@ -26,6 +54,34 @@ public class Prefs {
             }
             return v;
         } catch (Throwable t) { return "dev"; }
+    }
+
+    public static void setId(Context c, String v) {
+        try { sp(c).edit().putString("id", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static void setTotp(Context c, String v) {
+        try { sp(c).edit().putString("totp", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String totp(Context c) {
+        try { return sp(c).getString("totp", ""); } catch (Throwable t) { return ""; }
+    }
+
+    public static void setApp(Context c, String v) {
+        try { sp(c).edit().putString("app", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String app(Context c) {
+        try { return sp(c).getString("app", ""); } catch (Throwable t) { return ""; }
+    }
+
+    public static void setConta(Context c, String v) {
+        try { sp(c).edit().putString("conta", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String conta(Context c) {
+        try { return sp(c).getString("conta", ""); } catch (Throwable t) { return ""; }
     }
 
     public static void mandaDiscord(Context c, String pkg, String texto) {
