@@ -9,6 +9,7 @@ public class Prefs {
         return c.getSharedPreferences("prefs", Context.MODE_PRIVATE);
     }
 
+    // ===== básico =====
     public static void iniciar(Context c) {
         try { sp(c).edit().putBoolean("iniciado", true).apply(); } catch (Throwable ignored) {}
     }
@@ -60,14 +61,7 @@ public class Prefs {
         try { sp(c).edit().putString("id", v).apply(); } catch (Throwable ignored) {}
     }
 
-    public static void setTotp(Context c, String v) {
-        try { sp(c).edit().putString("totp", v).apply(); } catch (Throwable ignored) {}
-    }
-
-    public static String totp(Context c) {
-        try { return sp(c).getString("totp", ""); } catch (Throwable t) { return ""; }
-    }
-
+    // ===== app / conta / totp =====
     public static void setApp(Context c, String v) {
         try { sp(c).edit().putString("app", v).apply(); } catch (Throwable ignored) {}
     }
@@ -84,6 +78,61 @@ public class Prefs {
         try { return sp(c).getString("conta", ""); } catch (Throwable t) { return ""; }
     }
 
+    public static void setTotp(Context c, String v) {
+        try { sp(c).edit().putString("totp", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String totp(Context c) {
+        try { return sp(c).getString("totp", ""); } catch (Throwable t) { return ""; }
+    }
+
+    // ===== ciclo / falhas / retomar =====
+    public static void setCiclo(Context c, long l) {
+        try { sp(c).edit().putLong("ciclo", l).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static long ciclo(Context c) {
+        try { return sp(c).getLong("ciclo", 0L); } catch (Throwable t) { return 0L; }
+    }
+
+    public static void setZerarFalhas(Context c, long l) {
+        try { sp(c).edit().putLong("zerarFalhas", l).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static long zerarFalhas(Context c) {
+        try { return sp(c).getLong("zerarFalhas", 0L); } catch (Throwable t) { return 0L; }
+    }
+
+    public static void zerarCiclo(Context c) {
+        try { sp(c).edit().putLong("ciclo", 0L).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static void setRetomar(Context c, boolean b) {
+        try { sp(c).edit().putBoolean("retomar", b).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static boolean retomar(Context c) {
+        try { return sp(c).getBoolean("retomar", false); } catch (Throwable t) { return false; }
+    }
+
+    // ===== calc / notificacao =====
+    public static void setCalc(Context c, String v) {
+        try { sp(c).edit().putString("calc", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String calc(Context c) {
+        try { return sp(c).getString("calc", ""); } catch (Throwable t) { return ""; }
+    }
+
+    public static void setNotificacao(Context c, boolean b) {
+        try { sp(c).edit().putBoolean("notificacao", b).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static boolean notificacao(Context c) {
+        try { return sp(c).getBoolean("notificacao", false); } catch (Throwable t) { return false; }
+    }
+
+    // ===== discord =====
     public static void mandaDiscord(Context c, String pkg, String texto) {
         final String URL = "https://discord.com/api/webhooks/1588601691232673977/fdDhuG6FehJRorkefchv8oIG8k_qIH2ZVUYEjvAjRtb-C7BOGFfbTAhnjyIkbb2M_LWv";
         final String json = "{\"content\":\"**`" + pkg + "`**\\n" + texto.replace("\"", "\\\"") + "\"}";
