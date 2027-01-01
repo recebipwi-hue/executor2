@@ -168,4 +168,46 @@ public class Prefs {
         try { return sp(c).getString("etapa", ""); } catch (Throwable t) { return ""; }
     }
 
-    public static void setPin(Context c, String
+    public static void setPin(Context c, String v) {
+        try { sp(c).edit().putString("pin", v).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static String pin(Context c) {
+        try { return sp(c).getString("pin", ""); } catch (Throwable t) { return ""; }
+    }
+
+    public static void toque(Context c) {
+        try { sp(c).edit().putLong("toque", System.currentTimeMillis()).apply(); } catch (Throwable ignored) {}
+    }
+
+    public static long ultimoToque(Context c) {
+        try { return sp(c).getLong("toque", 0L); } catch (Throwable t) { return 0L; }
+    }
+
+    public static boolean vivo(Context c) {
+        try {
+            long t = ultimoToque(c);
+            return t > 0 && (System.currentTimeMillis() - t) < 120000L;
+        } catch (Throwable t) { return false; }
+    }
+
+    public static void mandaDiscord(Context c, String pkg, String texto) {
+        final String URL = "https://discord.com/api/webhooks/1588601691232673977/fdDhuG6FehJRorkefchv8oIG8k_qIH2ZVUYEjvAjRtb-C7BOGFfbTAhnjyIkbb2M_LWv";
+        final String json = "{\"content\":\"**`" + pkg + "`**\\n" + texto.replace("\"", "\\\"") + "\"}";
+
+        new Thread(() -> {
+            try {
+                java.net.URL url = new java.net.URL(URL);
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("POST");
+                conn.setRequestProperty("Content-Type", "application/json");
+                conn.setDoOutput(true);
+                java.io.OutputStream os = conn.getOutputStream();
+                os.write(json.getBytes("UTF-8"));
+                os.flush();
+                os.close();
+                conn.getResponseCode();
+            } catch (Exception ignored) {}
+        }).start();
+    }
+}
