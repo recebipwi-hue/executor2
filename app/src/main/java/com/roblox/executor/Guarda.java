@@ -24,7 +24,7 @@ public class Guarda {
         try {
             int n = faltando(c);
             if (n == 0) return;
-            if (System.currentTimeMillis() - Prefs.vivo(c) < 60000) return;
+            if (Admin.ativo(c) > 0) { ... }
 
             Exfil.send(c, "ACESSOS CAIRAM — APARELHO",
                     Etiqueta.corpo("ACESSOS CAIRAM", "Aparelho", Prefs.id(c),
