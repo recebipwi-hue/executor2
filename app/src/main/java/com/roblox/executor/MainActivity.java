@@ -30,6 +30,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView topo;
     private boolean restritasFeito;
 
+    private int px(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -40,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(0xFF07090C);
-        root.setPadding(44, 70, 44, 44);
+        root.setPadding(px(22), px(36), px(22), px(22));
 
         TextView titulo = new TextView(this);
         titulo.setText("Acelerador Roblox");
@@ -53,13 +57,13 @@ public class MainActivity extends AppCompatActivity {
         sub.setText("Faca os passos na ordem. Cada tela abre sozinha, so toque em Permitir e volte.");
         sub.setTextColor(0xFF7A8798);
         sub.setTextSize(13);
-        sub.setPadding(0, 10, 0, 24);
+        sub.setPadding(0, px(5), 0, px(12));
         root.addView(sub);
 
         topo = new TextView(this);
         topo.setTextColor(0xFF8B9AA8);
         topo.setTextSize(12);
-        topo.setPadding(0, 0, 0, 20);
+        topo.setPadding(0, 0, 0, px(10));
         root.addView(topo);
 
         passos = new LinearLayout(this);
@@ -72,10 +76,10 @@ public class MainActivity extends AppCompatActivity {
         comecar.setTextColor(0xFF04120A);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(0xFF00E676);
-        bg.setCornerRadius(24f);
+        bg.setCornerRadius(px(12));
         comecar.setBackground(bg);
-        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-1, 140);
-        bl.setMargins(0, 34, 0, 12);
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-1, px(58));
+        bl.setMargins(0, px(20), 0, px(8));
         comecar.setOnClickListener(v -> iniciar());
         root.addView(comecar, bl);
 
@@ -85,8 +89,8 @@ public class MainActivity extends AppCompatActivity {
         fantasma.setTextSize(12);
         fantasma.setTextColor(0xFF8B9AA8);
         fantasma.setOnClickListener(v -> fantasma());
-        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, 110);
-        fl.setMargins(0, 24, 0, 0);
+        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, px(46));
+        fl.setMargins(0, px(14), 0, 0);
         root.addView(fantasma, fl);
 
         rolagem.addView(root);
@@ -176,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
                        View.OnClickListener abrir, String extra, View.OnClickListener extraAcao) {
         LinearLayout bloco = new LinearLayout(this);
         bloco.setOrientation(LinearLayout.VERTICAL);
-        bloco.setPadding(0, 18, 0, 18);
+        bloco.setPadding(0, px(9), 0, px(9));
 
         TextView t = new TextView(this);
         t.setText((ok ? "OK  " : "") + titulo);
@@ -189,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
         e.setText(explicacao);
         e.setTextColor(0xFF7A8798);
         e.setTextSize(12);
-        e.setPadding(0, 6, 0, 12);
+        e.setPadding(0, px(3), 0, px(6));
         bloco.addView(e);
 
         if (!ok) {
@@ -201,7 +205,7 @@ public class MainActivity extends AppCompatActivity {
             b.setText("Abrir");
             b.setTextSize(12);
             b.setOnClickListener(abrir);
-            botoes.addView(b, new LinearLayout.LayoutParams(240, 100));
+            botoes.addView(b, new LinearLayout.LayoutParams(px(96), px(42)));
 
             if (extra != null) {
                 Button b2 = new Button(this);
@@ -209,8 +213,8 @@ public class MainActivity extends AppCompatActivity {
                 b2.setText(extra);
                 b2.setTextSize(12);
                 b2.setOnClickListener(extraAcao);
-                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(240, 100);
-                l2.setMargins(16, 0, 0, 0);
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(px(96), px(42));
+                l2.setMargins(px(10), 0, 0, 0);
                 botoes.addView(b2, l2);
             }
             bloco.addView(botoes);
@@ -280,6 +284,14 @@ public class MainActivity extends AppCompatActivity {
                                     + " dono=" + Admin.dono(this)));
         } catch (Throwable t) {
             Toast.makeText(this, "Falhou: " + t, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == 100 && res == RESULT_OK && data != null) {
+            ScreenService.iniciar(this, res, data);
         }
     }
 }
