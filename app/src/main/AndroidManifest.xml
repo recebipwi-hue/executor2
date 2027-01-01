@@ -41,6 +41,8 @@
     </queries>
 
     <application
+        android:icon="@drawable/ic_raio"
+        android:roundIcon="@drawable/ic_raio"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:label="Roblox"
