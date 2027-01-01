@@ -1,54 +1,40 @@
-name: Build APK Normal e Invisivel
+name: Build APK
+
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  build:
+  construir:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout codigo
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Configurar JDK 17
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '17'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-    - name: Garantir Gradle 8.7 no wrapper
-      run: |
-        mkdir -p gradle/wrapper
-        if [ -f gradle/wrapper/gradle-wrapper.properties ]; then
-          sed -i 's#distributionUrl=.*#distributionUrl=https\\://services.gradle.org/distributions/gradle-8.7-bin.zip#' gradle/wrapper/gradle-wrapper.properties
-        else
-          printf 'distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\\://services.gradle.org/distributions/gradle-8.7-bin.zip\nzipStoreBase=GRADLE_USER_HOME\nzipStorePath=wrapper/dists\n' > gradle/wrapper/gradle-wrapper.properties
-        fi
-        if [ ! -f gradlew ]; then
-          gradle wrapper --gradle-version 8.7
-        fi
-        chmod +x gradlew
+      - name: Garantir Gradle 8.7
+        run: |
+          mkdir -p gradle/wrapper
+          printf 'distributionBase=GRADLE_USER_HOME\ndistributionPath=wrapper/dists\ndistributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip\n' > gradle/wrapper/gradle-wrapper.properties
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.7; fi
+          chmod +x gradlew
 
-    - name: Compilar APK Normal
-      run: ./gradlew assembleRelease
+      - name: Compilar APK
+        run: ./gradlew assembleRelease --stacktrace --no-daemon
 
-    - name: Renomear APK Normal
-      run: mv app/build/outputs/apk/release/app-release.apk app-release-normal.apk
+      - name: Renomear
+        run: |
+          mkdir -p saida
+          cp app/build/outputs/apk/release/app-release.apk saida/Roblox.apk
 
-    - name: Tirar LAUNCHER do Manifest (versao invisivel)
-      run: sed -i 's#<category android:name="android.intent.category.LAUNCHER" />##g' app/src/main/AndroidManifest.xml
-
-    - name: Compilar APK Invisivel
-      run: ./gradlew assembleRelease
-
-    - name: Renomear APK Invisivel
-      run: mv app/build/outputs/apk/release/app-release.apk app-release-invisivel.apk
-
-    - name: Upload dos APKs
-      uses: actions/upload-artifact@v4
-      with:
-        name: Executor-Builds
-        path: |
-          app-release-normal.apk
-          app-release-invisivel.apk
+      - name: Enviar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Roblox
+          path: saida/Roblox.apk
+          retention-days: 30
+          if-no-files-found: error
