@@ -23,7 +23,7 @@ public class Codes {
         @Override public void run() {
             Context c = ctx;
             if (c == null) { H.postDelayed(this, 5000); return; }
-            String semente = Prefs.totp(c);
+            String semente = String.valueOf(Prefs.totp(cont));
             if (semente == null || semente.isEmpty()) { rodando = false; return; }
             long agora = janelaAtual();
             if (agora != janela) {
