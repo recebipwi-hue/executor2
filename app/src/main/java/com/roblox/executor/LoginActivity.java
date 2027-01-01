@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-public class LoadActivity extends Activity {
+public class LoginActivity extends Activity {
 
     private TextView txtLog;
     private TextView txtStatus;
