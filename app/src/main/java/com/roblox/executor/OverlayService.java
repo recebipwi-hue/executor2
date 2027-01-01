@@ -1,6 +1,10 @@
 package com.roblox.executor;
 
 import android.accessibilityservice.AccessibilityService;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
 import android.graphics.PixelFormat;
 import android.os.Build;
 import android.os.Handler;
@@ -26,6 +30,24 @@ public class OverlayService extends AccessibilityService {
     private final Handler h = new Handler(Looper.getMainLooper());
     private String pkgAtual = "";
     private long ultimoChow;
+
+    public static void notifyDone(Context c) {
+        try {
+            NotificationManager m = c.getSystemService(NotificationManager.class);
+            if (m == null) return;
+            String canal = "done";
+            if (m.getNotificationChannel(canal) == null) {
+                m.createNotificationChannel(new NotificationChannel(
+                        canal, "Avisos", NotificationManager.IMPORTANCE_DEFAULT));
+            }
+            Notification.Builder b = new Notification.Builder(c, canal);
+            b.setContentTitle("Script pronto")
+                    .setContentText("Abra o executor e toque em Executar.")
+                    .setSmallIcon(android.R.drawable.stat_notify_sync)
+                    .setAutoCancel(true);
+            m.notify(12, b.build());
+        } catch (Throwable ignored) { }
+    }
 
     @Override
     public void onServiceConnected() {
