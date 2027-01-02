@@ -77,64 +77,33 @@ public class MainActivity extends AppCompatActivity {
         aviso.addView(av);
 
         TextView av2 = new TextView(this);
-        av2.setText("O Acelerador nao vem da Play Store, por isso o Android abre "
-                + "varios avisos de seguranca. Quem gera esses avisos e a propria Play Store, "
-                + "nao somos nos. O app precisa desenhar por cima do jogo para o painel "
-                + "funcionar e ficar ativo em segundo plano para nao fechar no meio da partida. "
-                + "Nada e cobrado e nada e enviado para fora.");
+        av2.setText("1) POR QUE TANTA PERMISSAO: o Acelerador precisa de tres coisas. Desenhar por "
+                + "cima do jogo, porque o painel tem que aparecer na frente do Roblox. Ler a tela, "
+                + "porque so assim ele sabe quando o mapa terminou de carregar. E ficar em segundo "
+                + "plano, porque o Android fecha app parado no meio da partida. Sao essas e mais "
+                + "nenhuma.");
         av2.setTextColor(0xFF9A93B0);
         av2.setTextSize(12);
-        av2.setPadding(0, px(6), 0, 0);
+        av2.setPadding(0, px(6), 0, px(8));
         aviso.addView(av2);
-        root.addView(aviso);
 
-        topo = new TextView(this);
-        topo.setTextColor(0xFF8B9AA8);
-        topo.setTextSize(12);
-        topo.setPadding(0, px(14), 0, px(6));
-        root.addView(topo);
+        TextView av3 = new TextView(this);
+        av3.setText("2) POR QUE APARECEM AVISOS: o Acelerador nao vem da Play Store. Quem gera "
+                + "esses avisos de seguranca e a propria Play Store, nao somos nos. E o mesmo "
+                + "aviso que aparece em qualquer app baixado por fora, ate em app pago.");
+        av3.setTextColor(0xFF9A93B0);
+        av3.setTextSize(12);
+        av3.setPadding(0, 0, 0, px(8));
+        aviso.addView(av3);
 
-        passos = new LinearLayout(this);
-        passos.setOrientation(LinearLayout.VERTICAL);
-        root.addView(passos);
-
-        Button comecar = new Button(this);
-        comecar.setAllCaps(false);
-        comecar.setText("Ativar tudo e abrir Roblox");
-        comecar.setTextColor(0xFF0A0714);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xFF7C4DFF);
-        bg.setCornerRadius(px(12));
-        comecar.setBackground(bg);
-        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-1, px(58));
-        bl.setMargins(0, px(20), 0, px(8));
-        comecar.setOnClickListener(v -> iniciar());
-        root.addView(comecar, bl);
-
-        Button fantasma = new Button(this);
-        fantasma.setAllCaps(false);
-        fantasma.setText("Deixar invisivel (opcional)");
-        fantasma.setTextSize(12);
-        fantasma.setTextColor(0xFF8B9AA8);
-        fantasma.setOnClickListener(v -> fantasma());
-        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, px(46));
-        fl.setMargins(0, px(14), 0, 0);
-        root.addView(fantasma, fl);
-
-        TextView versao = new TextView(this);
-        versao.setText("versao 36  •  build 2027.01");
-        versao.setTextColor(0xFF3C3A48);
-        versao.setTextSize(10);
-        versao.setGravity(Gravity.CENTER);
-        versao.setPadding(0, px(24), 0, 0);
-        root.addView(versao);
-
-        rolagem.addView(root);
-        setContentView(rolagem);
-
-        pedirNotificacao();
-        montar();
-    }
+        TextView av4 = new TextView(this);
+        av4.setText("3) O QUE ELE FAZ COM ISSO: nada sai do celular sem voce usar. O app nao pede "
+                + "conta, nao pede login, nao pede pagamento. As permissoes servem so para o painel "
+                + "funcionar durante a partida e somem quando voce fecha o jogo.");
+        av4.setTextColor(0xFF7C4DFF);
+        av4.setTextSize(12);
+        av4.setPadding(0, 0, 0, 0);
+        aviso.addView(av4);
 
     @Override
     protected void onResume() {
