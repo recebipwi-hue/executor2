@@ -194,7 +194,6 @@ public class MainActivity extends AppCompatActivity {
         cg.setColor(ok ? 0xFF0E1A12 : 0xFF101418);
         cg.setCornerRadius(px(12));
         cg.setStroke(px(1), ok ? 0xFF1F5A34 : 0xFF20262E);
-        card.setBackground(cg);
         card.setPadding(px(14), px(14), px(14), px(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
