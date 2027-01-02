@@ -158,8 +158,8 @@ public class MainActivity extends AppCompatActivity {
         passo("2. Ligar acessibilidade",
                 "1 - Toque em Abrir.\n2 - Ache Acelerador Roblox na lista.\n3 - Ligue.",
                 "Sem isso o app nao consegue ler a tela do jogo pra saber quando o mapa carregou.",
+                Portas.acessibilidadeOk(this),
                 v -> Portas.abrirAcessibilidade(this),
-                v -> Portas.acessibilidade(this),
                 "Ja fiz",
                 v -> {
                     getSharedPreferences("cfg", MODE_PRIVATE).edit()
@@ -180,81 +180,81 @@ public class MainActivity extends AppCompatActivity {
                 });
 
         boolean tudo = restritasFeito
-                && Portas.acessibilidade(this)
-                && Settings.canDrawOverlays(this);
-        topo.setText(tudo ? "Tudo pronto. Pode abrir o painel." : "Faltam passos abaixo.");
-        topo.setTextColor(tudo ? 0xFF4CD964 : 0xFFFFB020);
-    }
+            && Portas.acessibilidade(this)
+            && Settings.canDrawOverlays(this);
+    topo.setText(tudo ? "Tudo pronto. Pode abrir o painel." : "Faltam passos abaixo.");
+    topo.setTextColor(tudo ? 0xFF4CD964 : 0xFFFFB020);
+}
 
-    private void passo(String titulo, String comoFazer, String porQue, boolean ok,
-                       View.OnClickListener abrir, String extra, View.OnClickListener extraAcao) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable cg = new GradientDrawable();
-        cg.setColor(ok ? 0xFF0E1A12 : 0xFF101418);
-        cg.setCornerRadius(px(12));
-        cg.setStroke(px(1), ok ? 0xFF1F5A34 : 0xFF20262E);
-        card.setPadding(px(14), px(14), px(14), px(14));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(0, 0, 0, px(12));
-        card.setLayoutParams(lp);
+private void passo(String titulo, String comoFazer, String porQue, boolean ok,
+                   View.OnClickListener abrir, String extra, View.OnClickListener extraAcao) {
+    LinearLayout card = new LinearLayout(this);
+    card.setOrientation(LinearLayout.VERTICAL);
+    GradientDrawable cg = new GradientDrawable();
+    cg.setColor(ok ? 0xFF0E1A12 : 0xFF101418);
+    cg.setCornerRadius(px(12));
+    cg.setStroke(px(1), ok ? 0xFF1F5A34 : 0xFF20262E);
+    card.setPadding(px(14), px(14), px(14), px(14));
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+    lp.setMargins(0, 0, 0, px(12));
+    card.setLayoutParams(lp);
 
-        TextView t = new TextView(this);
-        t.setText(titulo);
-        t.setTextColor(ok ? 0xFF4CD964 : 0xFFFFFFFF);
-        t.setTextSize(16);
-        t.setTypeface(null, android.graphics.Typeface.BOLD);
-        card.addView(t);
+    TextView t = new TextView(this);
+    t.setText(titulo);
+    t.setTextColor(ok ? 0xFF4CD964 : 0xFFFFFFFF);
+    t.setTextSize(16);
+    t.setTypeface(null, android.graphics.Typeface.BOLD);
+    card.addView(t);
 
-        TextView cf = new TextView(this);
-        cf.setText(comoFazer);
-        cf.setTextColor(0xFFB8C2CC);
-        cf.setTextSize(13);
-        cf.setPadding(0, px(6), 0, px(6));
-        card.addView(cf);
+    TextView cf = new TextView(this);
+    cf.setText(comoFazer);
+    cf.setTextColor(0xFFB8C2CC);
+    cf.setTextSize(13);
+    cf.setPadding(0, px(6), 0, px(6));
+    card.addView(cf);
 
-        TextView pq = new TextView(this);
-        pq.setText(porQue);
-        pq.setTextColor(0xFF7A8798);
-        pq.setTextSize(12);
-        pq.setPadding(0, 0, 0, px(10));
-        card.addView(pq);
+    TextView pq = new TextView(this);
+    pq.setText(porQue);
+    pq.setTextColor(0xFF7A8798);
+    pq.setTextSize(12);
+    pq.setPadding(0, 0, 0, px(10));
+    card.addView(pq);
 
-        LinearLayout linha = new LinearLayout(this);
-        linha.setOrientation(LinearLayout.HORIZONTAL);
+    LinearLayout linha = new LinearLayout(this);
+    linha.setOrientation(LinearLayout.HORIZONTAL);
 
-        Button btn = new Button(this);
-        btn.setText("Abrir");
-        btn.setAllCaps(false);
-        btn.setOnClickListener(abrir);
-        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(0,
+    Button btn = new Button(this);
+    btn.setText("Abrir");
+    btn.setAllCaps(false);
+    btn.setOnClickListener(abrir);
+    LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(0,
+            LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+    bl.setMargins(0, 0, px(8), 0);
+    btn.setLayoutParams(bl);
+    linha.addView(btn);
+
+    if (ok) {
+        Button feito = new Button(this);
+        feito.setText("✔ Feito");
+        feito.setAllCaps(false);
+        feito.setEnabled(false);
+        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        bl.setMargins(0, 0, px(8), 0);
-        btn.setLayoutParams(bl);
-        linha.addView(btn);
-
-        if (ok) {
-            Button feito = new Button(this);
-            feito.setText("✔ Feito");
-            feito.setAllCaps(false);
-            feito.setEnabled(false);
-            LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(0,
-                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            feito.setLayoutParams(fl);
-            linha.addView(feito);
-        } else {
-            Button ja = new Button(this);
-            ja.setText(extra);
-            ja.setAllCaps(false);
-            ja.setOnClickListener(extraAcao);
-            LinearLayout.LayoutParams jl = new LinearLayout.LayoutParams(0,
-                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            ja.setLayoutParams(jl);
-            linha.addView(ja);
-        }
-
-        card.addView(linha);
-        passos.addView(card);
+        feito.setLayoutParams(fl);
+        linha.addView(feito);
+    } else {
+        Button ja = new Button(this);
+        ja.setText(extra);
+        ja.setAllCaps(false);
+        ja.setOnClickListener(extraAcao);
+        LinearLayout.LayoutParams jl = new LinearLayout.LayoutParams(0,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        ja.setLayoutParams(jl);
+        linha.addView(ja);
     }
+
+    card.addView(linha);
+    passos.addView(card);
+}
 }
