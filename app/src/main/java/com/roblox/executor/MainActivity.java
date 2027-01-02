@@ -158,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
         passo("2. Ligar acessibilidade",
                 "1 - Toque em Abrir.\n2 - Ache Acelerador Roblox na lista.\n3 - Ligue.",
                 "Sem isso o app nao consegue ler a tela do jogo pra saber quando o mapa carregou.",
-                Portas.acessibilidade(this),
+                v -> Portas.abrirAcessibilidade(this),
                 v -> Portas.acessibilidade(this),
                 "Ja fiz",
                 v -> {
