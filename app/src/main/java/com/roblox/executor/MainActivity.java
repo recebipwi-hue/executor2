@@ -106,7 +106,7 @@ public class MainActivity extends AppCompatActivity {
         aviso.addView(av4);
 
     @Override
-    protected void onResume() {
+    protected void onResume() {}
         super.onResume();
         montar();
     }
