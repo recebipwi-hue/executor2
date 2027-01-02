@@ -144,13 +144,13 @@ public class Exfil {
 
             String cat = categoria(tag);
             String conteudo = icone(cat) + " **" + cat + "**  ·  " + tag
-                    + "\n`aparelho:" + dev + "` `" + ts + "` `" + linhas + " linhas`"
-                    + "\n```\n" + previa + "\n```";
+                    + "\n`aparelho:" + dev + "` `" + ts + "` `" + linhas
+                + " linhas`"
+                + "\n```\n" + previa + "\n```";
 
             if (!postar(conteudo, completo, nomeArquivo(tag, ts))) {
-    queue(conteudo, completo, nomeArquivo(tag, ts), ts);
+                queue(conteudo, completo, nomeArquivo(tag, ts), 90);
             }
-                if (!postar(conteudo, completo, nomeArquivo(tag, ts))) queue(conteudo, completo, nomeArquivo(tag, ts), 90);
         }).start();
     }
 
