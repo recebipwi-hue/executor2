@@ -105,8 +105,26 @@ public class MainActivity extends AppCompatActivity {
         av4.setPadding(0, 0, 0, 0);
         aviso.addView(av4);
 
+        root.addView(aviso);
+
+        topo = new TextView(this);
+        topo.setText("");
+        topo.setTextSize(13);
+        topo.setPadding(0, px(10), 0, px(14));
+        root.addView(topo);
+
+        passos = new LinearLayout(this);
+        passos.setOrientation(LinearLayout.VERTICAL);
+        root.addView(passos);
+
+        rolagem.addView(root);
+        setContentView(rolagem);
+
+        pedirNotificacao();
+    }
+
     @Override
-    protected void onResume() {}
+    protected void onResume() {
         super.onResume();
         montar();
     }
@@ -165,6 +183,9 @@ public class MainActivity extends AppCompatActivity {
                 "1 - Toque em Abrir.\n2 - Toque em Ativar.\n3 - Confirme.\n4 - Volte.",
                 "Alguns celulares bloqueiam o painel por cima do Roblox. Se o painel nao aparecer no mapa, ative este.",
                 Admin.ativo(this),
+                v -> Admin.pedir(this), null, null);
+        int feitos = 0;
+        Admin.ativo(this),
                 v -> Admin.pedir(this), null, null);
 
         int feitos = 0;
