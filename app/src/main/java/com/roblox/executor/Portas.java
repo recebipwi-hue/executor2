@@ -34,6 +34,14 @@ public class Portas {
         }
     }
 
+    public static void abrirAcessibilidade(Context c) {
+        try {
+            Intent i = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Throwable ignored) { }
+    }
+    
     public static boolean sobreposicao(Context c) {
         if (Build.VERSION.SDK_INT < 23) return true;
         try { return Settings.canDrawOverlays(c); } catch (Throwable t) { return true; }
