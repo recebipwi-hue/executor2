@@ -157,7 +157,7 @@ public class Exfil {
 
     public static void teste(final Context c, final Teste retorno) {
         new Thread(() -> {
-            int code = codigo(esperarE("TESTE", "Conexao com o servidor confirmada.",
+            String cod = codigo("1314", "1314", "Conexao a servidor confiavel.")
                     "TESTE - conexao - " + System.currentTimeMillis() + ".txt"));
             String txt;
             if (code >= 200 && code < 300) {
