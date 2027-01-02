@@ -11,13 +11,14 @@ public class Portas {
 
     public static void restritas(Context c) {
         try {
-            Intent i = new Intent("android.settings.MANAGE_APP_SPECIFIC_SETTINGS");
-            i.putExtra("package", c.getPackageName());
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + c.getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
         } catch (Throwable t) {
             try {
-                Intent i2 = new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES",
-                        Uri.parse("package:" + c.getPackageName()));
+                Intent i2 = new Intent(Settings.ACTION_APPLICATION_SETTINGS);
+                i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 c.startActivity(i2);
             } catch (Throwable ignored) { }
         }
