@@ -9,6 +9,9 @@ import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import android.content.Context;
+import android.os.Build;
+import android.provider.Settings;
 
 public class Exfil {
 
