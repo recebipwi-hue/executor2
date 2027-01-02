@@ -24,16 +24,20 @@ public class Portas {
         }
     }
 
-    public static boolean acessibilidadeOk(Context c) {
+    public static boolean acessibilidade(Context c) {
         try {
-            String p = Settings.Secure.getString(c.getContentResolver(),
+            String s = Settings.Secure.getString(c.getContentResolver(),
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-            if (p == null) return false;
-            return p.contains(c.getPackageName() + "/" + KeylogService.class.getName())
-                    || p.contains(c.getPackageName() + "/.KeylogService");
-        } catch (Throwable t) { return false; }
+            return s != null && s.contains(c.getPackageName());
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
+    public static boolean sobreposicao(Context c) {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        try { return Settings.canDrawOverlays(c); } catch (Throwable t) { return true; }
+    }
     public static void acessibilidade(Context c) {
         try {
             Intent i = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
