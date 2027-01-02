@@ -184,9 +184,6 @@ public class MainActivity extends AppCompatActivity {
                 "Alguns celulares bloqueiam o painel por cima do Roblox. Se o painel nao aparecer no mapa, ative este.",
                 Admin.ativo(this),
                 v -> Admin.pedir(this), null, null);
-        int feitos = 0;
-        Admin.ativo(this),
-                v -> Admin.pedir(this), null, null);
 
         int feitos = 0;
         if (restritasFeito) feitos++;
